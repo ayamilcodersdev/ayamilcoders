@@ -9,7 +9,7 @@ final class FounderProfile
     public const NAME = 'Muhammad Muzamil';
     public const ROLE = 'Founder & Lead Developer';
     public const TITLE = 'Muhammad Muzamil | Founder & Lead Developer, Ayamil Coders';
-    public const DESCRIPTION = 'Muhammad Muzamil is the founder and lead developer of Ayamil Coders, a software company based in Sadiqabad, Rahim Yar Khan, Punjab, Pakistan. Explore his biography, professional focus and official profiles.';
+    public const DESCRIPTION = 'Muhammad Muzamil is the founder and lead developer of Ayamil Coders in Sadiqabad, Pakistan. Explore his software development work and official profiles.';
     public const PORTRAIT = '/images/muhammad-muzamil-960.webp';
     public const SMALL_PORTRAIT = '/images/muhammad-muzamil-480.webp';
     public const SHARE_IMAGE = '/images/muhammad-muzamil-profile.jpg';
