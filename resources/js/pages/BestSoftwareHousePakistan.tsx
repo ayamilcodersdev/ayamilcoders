@@ -1,3 +1,4 @@
+import ServiceLinks from '@/components/ServiceLinks';
 import { useLayoutEffect, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
 import SEO from '@/components/SEO';
@@ -113,7 +114,7 @@ export default function BestSoftwareHousePakistan() {
     const services = [
         { icon: '🌐', title: 'Web Development', desc: 'Custom websites and web applications built with React, Next.js, and Laravel — for businesses anywhere in Pakistan and internationally.', bg: 'linear-gradient(155deg,#1e63e0,#4f9dff)', shadow: 'rgba(41,121,242,.5)' },
         { icon: '⛓️', title: 'Blockchain & Smart Contract Development', desc: 'Solidity smart contracts and Web3 integrations for businesses building on EVM-compatible blockchains.', bg: 'linear-gradient(155deg,#334155,#64748b)', shadow: 'rgba(51,65,85,.5)' },
-        { icon: '🤖', title: 'AI Development', desc: 'AI-powered tools, automation, and machine learning integrations tailored to real business workflows.', bg: 'linear-gradient(155deg,#0369a1,#38bdf8)', shadow: 'rgba(3,105,161,.5)' },
+        { icon: '🤖', title: 'AI Development', desc: 'AI applications, custom assistants, LLM integrations and business workflow automation aligned with requirements.', bg: 'linear-gradient(155deg,#0369a1,#38bdf8)', shadow: 'rgba(3,105,161,.5)' },
         { icon: '🐞', title: 'Bug Fixing & QA', desc: 'Fast, thorough debugging and quality assurance for existing codebases — often the fastest way to unblock a stalled project.', bg: 'linear-gradient(155deg,#be123c,#fb7185)', shadow: 'rgba(190,18,60,.5)' },
     ];
 
@@ -214,7 +215,7 @@ export default function BestSoftwareHousePakistan() {
                 <div data-f>
                     <span className="section-lbl">Pakistan · Nationwide & Worldwide</span>
                     <h1 className="bshp-h1" style={{ marginTop: '14px' }}>
-                        A <span>Best Software House</span> Serving All of Pakistan
+                        A <span>Software House</span> Serving Pakistan and Beyond
                     </h1>
                     <p className="bshp-sub">
                         Ayamil Coders is a Pakistan-based software house building for clients across the country and internationally — web development, AI development, blockchain and smart contract development, and bug fixing, all under one team.
@@ -348,6 +349,7 @@ export default function BestSoftwareHousePakistan() {
                     </div>
                 </div>
             </section>
+        <ServiceLinks />
         </>
     );
 }

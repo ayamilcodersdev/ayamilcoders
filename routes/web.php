@@ -44,6 +44,12 @@ Route::get('/services', function () {
     return Inertia::render('Services');
 })->name('services');
 
+// Distinct, substantive service pages (no catch-all or fabricated location pages).
+foreach (\App\Support\ServiceCatalogue::all() as $path => $service) {
+    Route::get($path, fn () => Inertia::render('ServiceDetail', ['service' => $service]))
+        ->name('service.'.basename($path));
+}
+
 // Contact page
 Route::get('/contact', function () {
     return Inertia::render('Contact');

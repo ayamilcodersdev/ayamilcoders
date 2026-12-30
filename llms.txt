@@ -1,6 +1,6 @@
 # Ayamil Coders
 
-> Ayamil Coders is a registered Pakistan-based software company in Sadiqabad, Punjab. The company builds custom software and provides web development, AI integration, blockchain development and bug fixing services for businesses.
+> Ayamil Coders is a registered Pakistan-based software company in Sadiqabad, Punjab. The company builds custom software and provides web development, AI development, business workflow automation, LLM integrations, blockchain development, defensive software security and bug fixing services for businesses.
 
 - Website: https://ayamilcoders.com/
 - Legal entity: AYAMIL CODERS (SMC-PRIVATE) LIMITED
@@ -17,6 +17,14 @@
 - [Niva AI](https://ayamilcoders.com/niva-ai): Ayamil Coders' AI assistant; [official Niva website](https://niva.ayamilcoders.com/) and [internship Niva page](https://intern.ayamilcoders.com/niva-ai/).
 - [Ayamil Coders GitHub overview](https://ayamilcoders.com/github): [official Ayamil Developers account](https://github.com/ayamilcodersdev), the public developer identity associated with Ayamil Coders. Visit the direct profile for current public account information.
 - [Ayamil Defense](https://ayamilcoders.com/ayamil-defense): [official GitHub organization](https://github.com/ayamil-defense). Public defensive software utilities for authorized local/offline dependency, inventory, backup, workflow, container reference and JSON structure review. Not an exploitation, intrusion or certification service.
+
+## Specific engineering services
+
+- [Web development](https://ayamilcoders.com/services/web-development): Custom websites, ecommerce, Laravel/React web applications, APIs and responsive interfaces.
+- [AI development and automation](https://ayamilcoders.com/services/ai-development): Custom assistants, LLM integrations, RAG, workflow automation and AI applications; feasibility and scope agreed before implementation.
+- [Blockchain development](https://ayamilcoders.com/services/blockchain-development): Solidity and EVM applications, Web3 interfaces, wallet connectivity, code review and testing.
+- [Defensive cybersecurity](https://ayamilcoders.com/services/cybersecurity): Authorized software security and maintenance, dependency and release evidence, backup and configuration integrity.
+- [Bug fixing and QA](https://ayamilcoders.com/services/bug-fixing): Application debugging, performance and accessibility review, targeted changes and regression tests.
 
 ## Authoritative site pages
 

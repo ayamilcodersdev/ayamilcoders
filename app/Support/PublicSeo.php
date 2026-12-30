@@ -12,11 +12,11 @@ final class PublicSeo
     public static function pages(): array
     {
         return [
-            '/' => ['title' => 'Ayamil Coders | Custom Software Development & Bug Fixing', 'description' => 'Ayamil Coders builds custom web applications, blockchain and AI solutions, and fixes software bugs. Based in Sadiqabad, Pakistan; serving clients worldwide.', 'label' => 'Home'],
+            '/' => ['title' => 'Ayamil Coders | Web Development, AI Automation & Software Engineering', 'description' => 'Software house in Sadiqabad, Pakistan: custom websites, web apps, AI development and automation, blockchain, defensive software security and bug fixing.', 'label' => 'Home'],
             '/about' => ['title' => 'About Ayamil Coders | Our Story & Leadership', 'description' => 'Discover the story behind Ayamil Coders, from a shared vision in 2022 to its July 21, 2023 launch. Meet the CEO, the Hidden Partner, and our team.', 'label' => 'About Us'],
-            '/services' => ['title' => 'Software Development Services | Ayamil Coders', 'description' => 'Explore custom web development, blockchain and smart contract solutions, AI integrations, and professional bug fixing from Ayamil Coders.', 'label' => 'Services'],
+            '/services' => ['title' => 'Software Development Services | Ayamil Coders', 'description' => 'Explore web development, AI automation and LLM integration, blockchain, defensive cybersecurity and bug fixing from Ayamil Coders in Pakistan.', 'label' => 'Services'],
             '/solutions' => ['title' => 'Business Technology Solutions | Ayamil Coders', 'description' => 'Explore website bug fixing, search visibility, custom development, and practical software solutions built around business needs.', 'label' => 'Solutions'],
-            '/top-it-company-sadiqabad' => ['title' => 'IT Company in Sadiqabad, Punjab | Ayamil Coders', 'description' => 'Ayamil Coders is based in Sadiqabad, Rahim Yar Khan, Punjab. Explore custom web development, AI integration, blockchain and debugging services.', 'label' => 'IT Company in Sadiqabad'],
+            '/top-it-company-sadiqabad' => ['title' => 'IT Company in Sadiqabad, Punjab | Ayamil Coders', 'description' => 'Looking for a software house or web developer in Sadiqabad, Rahim Yar Khan? Explore custom websites, AI automation, blockchain and software maintenance.', 'label' => 'IT Company in Sadiqabad'],
             '/best-software-house-pakistan' => ['title' => 'Software House in Pakistan | Ayamil Coders', 'description' => 'Explore Ayamil Coders, a Pakistan-based software company offering custom web applications, blockchain development, AI integrations, and bug fixes.', 'label' => 'Software House in Pakistan'],
             '/benefits' => ['title' => 'Why Work With Ayamil Coders | Client Benefits', 'description' => 'Understand the working approach, support, communication and technical services offered by Ayamil Coders for custom software projects.', 'label' => 'Client Benefits'],
             '/careers' => ['title' => 'Ayamil Coders Internship Program | Free Remote Internship in Pakistan', 'description' => 'Official Ayamil Coders unpaid remote internship program in Sadiqabad, Pakistan. No application, training or certificate fee. Read eligibility, learning tracks and apply through the internship portal.', 'label' => 'Internship Program'],
@@ -32,6 +32,7 @@ final class PublicSeo
             '/terms' => ['title' => 'Terms and Conditions | Ayamil Coders', 'description' => 'Read the terms and conditions governing Ayamil Coders website use and software development engagements.', 'label' => 'Terms and Conditions'],
             '/refund-policy' => ['title' => 'Refund Policy | Ayamil Coders', 'description' => 'Review Ayamil Coders refund and project-payment terms, including relevant conditions and support channels.', 'label' => 'Refund Policy'],
             '/cookie-policy' => ['title' => 'Cookie Policy | Ayamil Coders', 'description' => 'Learn how Ayamil Coders uses cookies and related website technologies, and how visitor preferences can be managed.', 'label' => 'Cookie Policy'],
+            ...array_map(fn (array $service) => array_intersect_key($service, array_flip(['title', 'description', 'label'])), ServiceCatalogue::all()),
             '/disclaimer' => ['title' => 'Disclaimer | Ayamil Coders', 'description' => 'Read important scope, responsibility and informational disclaimers for Ayamil Coders content and services.', 'label' => 'Disclaimer'],
         ];
     }
@@ -79,7 +80,7 @@ final class PublicSeo
                     'email' => 'info@ayamilcoders.com',
                     'telephone' => '+92-312-759-2672',
                     'sameAs' => ['https://www.facebook.com/ayamilcoders', 'https://www.linkedin.com/company/ayamilcoders', 'https://www.instagram.com/ayamilcoders', 'https://github.com/ayamilcodersdev'],
-                    'knowsAbout' => ['Web Development','Laravel','React','Bug Fixing','Blockchain Development','Smart Contracts','AI Integrations'],
+                    'knowsAbout' => ['Web Development','Laravel','React','Bug Fixing','Blockchain Development','Smart Contracts','AI Integrations','LLM Integration','AI Automation','Defensive Software Security','Software Quality Assurance'],
                     'subjectOf' => [
                         ['@id' => self::ORIGIN.'/careers#webpage'],
                         ['@id' => self::ORIGIN.'/niva-ai#webpage'],
@@ -87,10 +88,11 @@ final class PublicSeo
                         ['@id' => self::ORIGIN.'/ayamil-defense#webpage'],
                     ],
                     'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Software Development Services', 'itemListElement' => [
-                        ['@type' => 'OfferCatalog', 'name' => 'Custom Web Development', 'url' => self::ORIGIN.'/services'],
-                        ['@type' => 'OfferCatalog', 'name' => 'Bug Fixing & Maintenance', 'url' => self::ORIGIN.'/services'],
-                        ['@type' => 'OfferCatalog', 'name' => 'Blockchain Development', 'url' => self::ORIGIN.'/services'],
-                        ['@type' => 'OfferCatalog', 'name' => 'AI Integration', 'url' => self::ORIGIN.'/services'],
+                        ['@type' => 'OfferCatalog', 'name' => 'Custom Web Development', 'url' => self::ORIGIN.'/services/web-development'],
+                        ['@type' => 'OfferCatalog', 'name' => 'Bug Fixing & Maintenance', 'url' => self::ORIGIN.'/services/bug-fixing'],
+                        ['@type' => 'OfferCatalog', 'name' => 'Blockchain Development', 'url' => self::ORIGIN.'/services/blockchain-development'],
+                        ['@type' => 'OfferCatalog', 'name' => 'AI Development & Automation', 'url' => self::ORIGIN.'/services/ai-development'],
+                        ['@type' => 'OfferCatalog', 'name' => 'Defensive Software Security', 'url' => self::ORIGIN.'/services/cybersecurity'],
                     ]],
                 ],
             ],
@@ -136,6 +138,10 @@ final class PublicSeo
             ],
             default => null,
         };
+        $service = ServiceCatalogue::all()[$seo['path']] ?? null;
+        if ($service !== null) {
+            $entity = ['@type' => 'Service', '@id' => $seo['canonical'].'#service', 'name' => $service['label'], 'serviceType' => $service['label'], 'description' => $service['description'], 'url' => $seo['canonical'], 'provider' => ['@id' => self::ORIGIN.'/#organization'], 'areaServed' => ['@type' => 'Place', 'name' => 'Worldwide']];
+        }
         if ($entity !== null) {
             $page['mainEntity'] = ['@id' => $entity['@id']];
         }

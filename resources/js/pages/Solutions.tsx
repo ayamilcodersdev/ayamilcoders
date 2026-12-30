@@ -1,3 +1,4 @@
+import ServiceLinks from '@/components/ServiceLinks';
 /**
  * resources/js/pages/Solutions.tsx
  *
@@ -170,7 +171,7 @@ export default function Solutions() {
                         Discovery now extends beyond conventional search. We combine established SEO practices with AEO, GEO, and LLMO strategies to strengthen visibility across search engines and AI-powered discovery platforms.
                     </p>
                     <div className="sol-case">
-                        <strong>Real pattern we see often:</strong> a client's website was fully built but never indexed properly — invisible on Google, and completely absent from AI search answers. After a visibility fix, it started appearing in both.
+                        <strong>Example discovery problem:</strong> a client's website was fully built but never indexed properly — invisible on Google, and completely absent from AI search answers. Technical and content improvements can help search systems discover relevant pages, but indexing and AI citations are not guaranteed.
                     </div>
                     <div className="sol-btn-wrap">
                         <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-p">
@@ -219,6 +220,7 @@ export default function Solutions() {
                     </div>
                 </div>
             </section>
+        <ServiceLinks />
         </>
     );
 }

@@ -1,3 +1,4 @@
+import ServiceLinks from '@/components/ServiceLinks';
 import { Link } from '@inertiajs/react';
 import { useLayoutEffect, useEffect, useRef, useState } from 'react';
 import SEO from '@/components/SEO';
@@ -161,12 +162,13 @@ export default function Services() {
             title: 'AI Development',
             badge: 'Advanced Capabilities',
             badgeCls: 'tg',
-            desc: 'From intelligent assistants to machine learning workflows, we develop tailored AI capabilities aligned with your operational priorities.',
+            desc: 'From custom AI agents and LLM-powered assistants to workflow automation and machine learning, we develop practical AI integrations aligned with your operational priorities.',
             tags: ['Python', 'TensorFlow', 'PyTorch', 'OpenAI API', 'LangChain', 'FastAPI', 'Automation'],
             features: [
                 'Tailored AI assistants & conversational systems',
                 'Machine learning model development',
                 'Intelligent workflow automation',
+                'LLM integration and retrieval-augmented generation (RAG)',
                 'Data analysis & predictive analytics',
                 'SaaS product development',
                 'Enterprise integrations & API connectivity'
@@ -277,7 +279,7 @@ export default function Services() {
                 '@id': 'https://ayamilcoders.com/services#blockchain-development',
                 name: 'Blockchain Development',
                 serviceType: 'Blockchain Development',
-                description: 'DeFi platforms, NFT marketplaces, and audited Solidity smart contracts on EVM-compatible chains.',
+                description: 'DeFi platforms, NFT marketplaces, and Solidity smart contract engineering on EVM-compatible chains.',
                 provider: { '@id': 'https://ayamilcoders.com/#organization' },
                 areaServed: 'Worldwide',
             },
@@ -451,6 +453,7 @@ export default function Services() {
                     ))}
                 </div>
             </section>
+        <ServiceLinks />
         </>
     );
 }

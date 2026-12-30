@@ -13,10 +13,10 @@ class SitemapController extends Controller
         $lastmod = [
             '/' => '2026-12-30',
             '/about' => '2026-12-30',
-            '/services' => '2025-01-01',
-            '/solutions' => '2026-07-06',
-            '/top-it-company-sadiqabad' => '2026-07-03',
-            '/best-software-house-pakistan' => '2026-10-13',
+            '/services' => '2026-12-30',
+            '/solutions' => '2026-12-30',
+            '/top-it-company-sadiqabad' => '2026-12-30',
+            '/best-software-house-pakistan' => '2026-12-30',
             '/benefits' => '2026-07-27',
             '/careers' => '2026-12-30',
             '/niva-ai' => '2026-12-30',
@@ -38,7 +38,7 @@ class SitemapController extends Controller
         foreach (PublicSeo::pages() as $path => $details) {
             $pages[] = [
                 'loc' => PublicSeo::ORIGIN.($path === '/' ? '/' : $path),
-                'lastmod' => $lastmod[$path] ?? null,
+                'lastmod' => $lastmod[$path] ?? (isset(\App\Support\ServiceCatalogue::all()[$path]) ? '2026-12-30' : null),
             ];
         }
         return response()->view('sitemap', compact('pages'))

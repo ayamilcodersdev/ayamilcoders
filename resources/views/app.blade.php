@@ -31,25 +31,11 @@
         </script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <!-- Original public-site font request from the first Ayamil Coders homepage.
-         Correct separate weights: DM Sans 300-800, Manrope 600/700/800, DM Mono 400/500.
-         Keep the same original display=optional strategy (no replacement fonts). -->
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Google Fonts: loaded non-blocking via preload + onload swap,
-         with a noscript fallback for JS-disabled clients.
-         Using display=optional (not swap): on slow connections the
-         browser keeps the fallback font instead of swapping fonts
-         after first paint, which was causing a large layout shift
-         (CLS ~0.95) when DM Sans/Manrope arrived late and reflowed
-         the whole hero section. -->
-    <link rel="preload" as="style"
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=optional"
-          onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=optional" rel="stylesheet">
-    </noscript>
+    <!-- Self-hosted licensed typography: variable display/body faces, mono for technical labels.
+         Optional loading avoids late layout shifts on slow connections. -->
+    <link rel="preload" href="/fonts/manrope-variable-latin-v23.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/dm-sans-variable-latin-v17.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/font-faces.css?v=1">
 
     <!-- Favicons -->
     <link rel="icon" href="/logo/favicon.ico?v=2026" sizes="any">
@@ -66,14 +52,14 @@
     ])
 
     {{-- V34: one shared stylesheet, after Vite CSS for unchanged cascade order. --}}
-    <link rel="stylesheet" href="/css/shared.css?v=34-single-copy">
+    <link rel="stylesheet" href="/css/shared.css?v=35-a11y">
 
     {{-- Fallback metadata is rendered directly by Blade, then Inertia can add SSR head tags. --}}
     @include('partials.seo-fallback')
     @inertiaHead
 </head>
 
-    <body class="{{ request()->routeIs('home', 'about', 'services', 'contact', 'careers', 'niva-ai', 'github', 'ayamil-defense', 'privacy-policy', 'terms', 'refund-policy', 'cookie-policy', 'disclaimer', 'ceo', 'founder', 'sadiqabad-it-company', 'solutions', 'benefits', 'updates', 'best-software-house-pakistan', 'company-registration') ? 'antialiased' : 'font-sans antialiased' }}">
+    <body class="{{ request()->routeIs('home', 'about', 'services', 'service.*', 'contact', 'careers', 'niva-ai', 'github', 'ayamil-defense', 'privacy-policy', 'terms', 'refund-policy', 'cookie-policy', 'disclaimer', 'ceo', 'founder', 'sadiqabad-it-company', 'solutions', 'benefits', 'updates', 'best-software-house-pakistan', 'company-registration') ? 'antialiased' : 'font-sans antialiased' }}">
     <x-inertia::app />
     @include('partials.public-resource-fallback')
 
@@ -85,7 +71,7 @@
          hero layout instead of a generic spinner/progress bar. Styled
          inline and self-contained so it renders correctly even before
          shared.css has loaded. --}}
-    @if(request()->is('/'))
+    @if(request()->is('/') && !isset($seoBootstrap))
     <style>
         #wskel{pointer-events:none;position:fixed;inset:0;background:#060d1a;z-index:1;display:flex;flex-direction:column;overflow:hidden}
         /* Unlike V5, the pre-React skeleton honors the saved light mode. */

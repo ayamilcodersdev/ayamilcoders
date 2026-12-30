@@ -1,12 +1,87 @@
 {{-- Visible first-response content when Inertia SSR is unavailable. The React
      page contains the same facts and official links; the shell removes this
      sibling once the real page mounts. It also remains available without JS. --}}
-@if(in_array($seoBootstrap['path'] ?? '', ['/careers', '/niva-ai', '/github', '/ayamil-defense'], true) && !app(\Inertia\Ssr\SsrState::class)->dispatch())
+@if(isset($seoBootstrap) && !app(\Inertia\Ssr\SsrState::class)->dispatch())
         <main id="ayamil-resource-fallback" style="max-width:60rem;margin:2rem auto;padding:clamp(1rem,4vw,3rem);line-height:1.7;color:var(--txt,#fff);background:var(--bg,#060d1a)">
             <nav aria-label="Official public resources">
                 <a href="/">Ayamil Coders Home</a> · <a href="/careers">Internship Program</a> · <a href="/niva-ai">Niva AI</a> · <a href="/github">GitHub</a> · <a href="/ayamil-defense">Ayamil Defense</a>
             </nav>
+            @php($serviceDetail = \App\Support\ServiceCatalogue::all()[$seoBootstrap['path']] ?? null)
+            @if($serviceDetail)
+                <article>
+                    <h1>{{ $serviceDetail['heading'] }}</h1>
+                    <p>{{ $serviceDetail['intro'] }}</p>
+                    <h2>What we can help with</h2>
+                    @foreach($serviceDetail['capabilities'] as [$heading, $description])
+                        <h3>{{ $heading }}</h3><p>{{ $description }}</p>
+                    @endforeach
+                    <h2>Example engagement deliverables</h2>
+                    <ul>@foreach($serviceDetail['deliverables'] as $deliverable)<li>{{ $deliverable }}</li>@endforeach</ul>
+                    <h2>Questions to ask before starting</h2>
+                    @foreach($serviceDetail['questions'] as [$question, $answer])
+                        <h3>{{ $question }}</h3><p>{{ $answer }}</p>
+                    @endforeach
+                    <p>Based in <a href="/top-it-company-sadiqabad">Sadiqabad, Rahim Yar Khan, Punjab</a>. <a href="/contact">Discuss your project</a>.</p>
+                </article>
+            @else
             @switch($seoBootstrap['path'])
+                @case('/')
+                    <h1>Ayamil Coders – Custom software engineering</h1>
+                    <p>Ayamil Coders is a registered, remote-first software company founded on July 21, 2023, based in Sadiqabad, Rahim Yar Khan, Punjab, Pakistan. We offer custom websites and web applications, blockchain development, AI-powered applications and integration, and bug fixing. We work with businesses in Pakistan and internationally.</p>
+                    <p>Explore our <a href="/services">software development services</a>, <a href="/solutions">business technology solutions</a>, public <a href="/company-registration">company registration</a> and <a href="/contact">contact page</a>.</p>
+                    @break
+                @case('/services')
+                    <h1>Software development services</h1>
+                    <p>Ayamil Coders builds tailored websites, backend applications and APIs, AI integrations and automation, blockchain and smart contracts, and helps diagnose and fix issues in existing applications. Defensive software security review supports authorized maintenance and reproducible local evidence review.</p>
+                    @break
+                @case('/solutions')
+                    <h1>Business technology solutions</h1>
+                    <p>Ayamil Coders helps with software defects, custom features and integrations, and search discoverability. Our SEO approach focuses on accurate content, accessible pages, crawlable links, titles, canonical URLs and structured data. No search or AI-answer placement is guaranteed.</p>
+                    <p><a href="/services">Review engineering services</a> or <a href="/contact">describe your issue</a>.</p>
+                    @break
+                @case('/top-it-company-sadiqabad')
+                    <h1>Software house and IT company in Sadiqabad</h1>
+                    <p>Ayamil Coders is based in Sadiqabad, Rahim Yar Khan district, Punjab, Pakistan. Local and remote businesses can discuss custom web development, Laravel and React applications, business workflow automation and AI integrations, blockchain development, and software debugging. The company is remote-first; location is not a barrier to an engagement.</p>
+                    <p>To compare providers, check relevant work, scope, testing, communication and maintenance terms. <a href="/contact">Contact Ayamil Coders</a> for a scope-based inquiry.</p>
+                    @break
+                @case('/best-software-house-pakistan')
+                    <h1>Software development company in Pakistan</h1>
+                    <p>Ayamil Coders is a Pakistan-based software house with remote delivery, focusing on web applications, AI development, blockchain and bug fixing. Compare providers on relevant technical expertise, clear requirements, test evidence and support terms. No single ranking identifies the best company for every project.</p>
+                    @break
+                @case('/about')
+                    <h1>About Ayamil Coders</h1>
+                    <p>Founded by Muhammad Muzamil on July 21, 2023 in Sadiqabad, Punjab, Ayamil Coders provides software development services through a remote-first model. The company's public leadership profiles identify its founder and the CEO known as the Hidden Partner, whose personal identity is private.</p>
+                    <p><a href="/founder">Founder</a> · <a href="/ceo">CEO</a> · <a href="/company-registration">Registration details</a> · <a href="/updates">Development updates</a>.</p>
+                    @break
+                @case('/benefits')
+                    <h1>Working with Ayamil Coders</h1>
+                    <p>Discuss project scope, delivery expectations, communication, testing and support before commissioning software. The company reviews requirements and agrees commercial terms up front; specific timelines and support terms depend on the agreement.</p>
+                    @break
+                @case('/contact')
+                    <h1>Contact Ayamil Coders</h1>
+                    <p>For a software project inquiry, share your goal, required features, target timeline and any relevant public project links. Contact <a href="mailto:info@ayamilcoders.com">info@ayamilcoders.com</a> or <a href="https://wa.me/923127592672">WhatsApp +92 312 759 2672</a>. Internships use the <a href="https://intern.ayamilcoders.com/">official internship portal</a>.</p>
+                    @break
+                @case('/ceo')
+                    <h1>The Hidden Partner – Chief Executive Officer</h1>
+                    <p>The Hidden Partner is the public professional title of Ayamil Coders' CEO. Her personal identity remains private. She suggested the Ayamil name; the company launched on July 21, 2023.</p>
+                    @break
+                @case('/founder')
+                    <h1>Muhammad Muzamil – Founder of Ayamil Coders</h1>
+                    <p>Muhammad Muzamil is the founder and software developer behind Ayamil Coders, established July 21, 2023 in Sadiqabad, Punjab. His public profile describes his development journey and the company's technical work.</p>
+                    @break
+                @case('/company-registration')
+                    <h1>Company registration and verification</h1>
+                    <p>Legal entity: AYAMIL CODERS (SMC-PRIVATE) LIMITED. Based in Pakistan. The company registration page provides published verification details; use the official records for independent confirmation.</p>
+                    @break
+                @case('/updates')
+                    <h1>Development updates and changelog</h1>
+                    <p>Public records include company website releases and engineering milestones from October 2025 to December 2026. Verified December 30 changes cover the internship program information, Niva AI, public developer identity and Ayamil Defense. The full changelog is available on this page when JavaScript loads.</p>
+                    @break
+                @default
+                    <h1>{{ $seoBootstrap['label'] }}</h1>
+                    <p>{{ $seoBootstrap['description'] }}</p>
+                    <p>The full policy text is available on this page when JavaScript loads. For questions, <a href="/contact">contact Ayamil Coders</a>.</p>
+                    @break
                 @case('/careers')
                     <h1>Ayamil Coders Internship Program</h1>
                     <p>Ayamil Coders, a software company based in Sadiqabad, Rahim Yar Khan, Punjab, Pakistan, offers an unpaid remote internship program. The agreed term is generally one to three months. There are no application, registration, training or certificate fees.</p>
@@ -45,5 +120,13 @@
                     </ul>
                     @break
             @endswitch
+            @endif
+            <h2>Explore official engineering and company resources</h2>
+            <ul>
+                @foreach(\App\Support\ServiceCatalogue::all() as $path => $service)
+                    <li><a href="{{ $path }}">{{ $service['label'] }}</a></li>
+                @endforeach
+                <li><a href="/services">All services</a></li><li><a href="/top-it-company-sadiqabad">IT services in Sadiqabad</a></li><li><a href="/contact">Contact</a></li>
+            </ul>
         </main>
 @endif

@@ -479,7 +479,7 @@ export default function About() {
                             Built in Pakistan.<br /><span className="shimmer-txt">Trusted Worldwide.</span>
                         </h1>
                         <p data-speakable="summary" style={{ fontSize: '16px', color: 'var(--txt2)', maxWidth: '580px', lineHeight: 1.75, marginBottom: '28px' }}>
-                            Ayamil Coders is a remote-first software house founded on <strong style={{ color: 'var(--txt)' }}>July 21, 2023</strong> in Sadiqabad, Punjab — shipping world-class Web Development, Blockchain Development, AI Development, and Bug Fixing to clients across <strong style={{ color: 'var(--txt)' }}>50+ countries</strong>.
+                            Ayamil Coders is a remote-first software house founded on <strong style={{ color: 'var(--txt)' }}>July 21, 2023</strong> in Sadiqabad, Punjab — shipping custom Web Development, Blockchain Development, AI Development, and Bug Fixing to <strong style={{ color: 'var(--txt)' }}>50+ international clients</strong>.
                         </p>
                         <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                             <Link href="/contact" className="btn-p" style={{ padding: '12px 28px' }}>Work With Us →</Link>

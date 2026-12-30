@@ -1249,3 +1249,57 @@ cursor:pointer;user-select:none;transition:background-color .16s,color .16s;
 @media (max-width:639px){
   #mscr .shimmer-txt,#mscr .btn-p,#mscr .app-hero [style*="pulse3d"]{animation:none!important}
 }
+
+
+/* Public shell accessibility and performance: preserve the blue palette with
+ * readable contrast, stable focus, and user-controllable cosmetic motion. */
+html[data-theme="light"] {
+    --blue: #0552df; --blue-lt: #174e9e; --blue-dk: #0f3cb0;
+    --cyan: #0b5c91; --green: #12683b; --amber: #905100; --red: #b42346;
+    --shimmer1: #1a5fd4; --shimmer2: #0b5c91; --shimmer3: #0552df;
+}
+html[data-theme] .btn-p {
+    background: linear-gradient(135deg, #0f3cb0, #0552df, #185fc2);
+    animation: none;
+    color: #fff;
+}
+#app:has(#sidebar) .ac-skip-link {
+    position: fixed; top: calc(8px + var(--safe-t)); left: 8px;
+    z-index: 9999; display: inline-flex; align-items: center; min-height: 44px;
+    padding: 10px 16px; border-radius: 9px; font-weight: 700;
+    color: white; background: #0f3cb0; text-decoration: none;
+    transform: translateY(-150%); transition: none;
+}
+#app:has(#sidebar) .ac-skip-link:focus { transform: translateY(0); }
+#app:has(#sidebar) [data-a]:focus-within {
+    opacity: 1!important; transform: none!important; filter: none!important;
+}
+#app:has(#sidebar) .flinks a { font-size: .875rem; line-height: 1.55; }
+#app:has(#sidebar) .section-lbl { font-size: .75rem; }
+#app:has(#sidebar) #stt:not(.visible), #app:has(#sidebar) #stt.floaty-hide {
+    visibility: hidden;
+}
+.twr { position: relative; }
+.twr:hover .tin, .tin[data-paused="true"] { animation-play-state: paused; }
+.ac-ticker-pause {
+    position: absolute; z-index: 2; right: 8px; top: 50%; transform: translateY(-50%);
+    min-height: 32px; min-width: 56px; border: 1px solid var(--brd2);
+    background: var(--bg2); color: var(--txt); border-radius: 7px;
+    font-family: var(--font); font-size: .75rem; font-weight: 650; cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .twr .tin { animation: none!important; transform: none!important; }
+    .twr { overflow-x: auto; }
+    .ac-ticker-pause { display: none; }
+    .topbar .ac-topbar-status span { animation: none!important; }
+    #app:has(#sidebar) [data-a] { transition: none!important; }
+}
+
+/* Keep the homepage's colored hero headline legible over its royal-blue surface. */
+#mscr .app-hero h1 .shimmer-txt{
+    color:#eaf5ff;
+    -webkit-text-fill-color:#eaf5ff;
+    background:none;
+    animation:none;
+}

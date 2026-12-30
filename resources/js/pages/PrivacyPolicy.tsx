@@ -486,7 +486,7 @@ export default function PrivacyPolicy() {
 
     const metaInfo = [
         { label: 'Effective Date', value: 'January 1, 2025' },
-        { label: 'Last Updated', value: 'January 1, 2025' },
+        { label: 'Last Updated', value: 'December 30, 2026' },
         { label: 'Jurisdiction', value: 'Pakistan (PTA)' },
         { label: 'Contact', value: 'info@ayamilcoders.com' }
     ];
@@ -643,7 +643,7 @@ export default function PrivacyPolicy() {
                             <div className="ls-body">
                                 <p>Our website uses a minimal number of cookies to function correctly:</p>
                                 <ul>
-                                    <li><strong>Theme preference cookie</strong> — stores your dark/light mode preference in <code>localStorage</code> so it persists across visits. No personal data is stored in this cookie.</li>
+                                    <li><strong>Theme preference storage</strong> — stores your dark/light mode preference in <code>localStorage</code> so it persists across visits. This is local browser storage, not a cookie.</li>
                                     <li><strong>Session cookies</strong> — temporary cookies set by the web server that expire when you close your browser. Used for basic site functionality.</li>
                                 </ul>
                                 <p>We do not currently use advertising cookies, cross-site tracking cookies, or third-party analytics cookies that identify individuals. If this changes, this policy will be updated and you will be notified via a prominent banner on our website.</p>

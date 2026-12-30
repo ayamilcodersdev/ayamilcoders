@@ -24,6 +24,7 @@ const publicPages = [
     'welcome',
     'about',
     'services',
+    'servicedetail',
     'contact',
     'careers',
     'nivaai',
@@ -76,7 +77,7 @@ if (!bootstrapWindow || !bootstrapWindow.__ayamilInertiaBootPromise) {
         if (name.toLowerCase() === 'welcome') {
             const eagerHome = import.meta.glob('./pages/welcome.tsx', { eager: true }) as Record<string, { default: React.ComponentType }>;
             const key = Object.keys(eagerHome)[0];
-            if (key) return eagerHome[key];
+            if (key) return eagerHome[key].default;
         }
 
         const pages = import.meta.glob('./pages/**/*.tsx') as Record<string, () => Promise<{ default: React.ComponentType }>>;
@@ -103,7 +104,7 @@ if (!bootstrapWindow || !bootstrapWindow.__ayamilInertiaBootPromise) {
             throw new Error(`Page not found: "${name}". Tried:\n  ${exactKey}\n  ${lowerKey}`);
         }
 
-        return await loader();
+        return (await loader()).default;
     },
 
     layout: (name) => {

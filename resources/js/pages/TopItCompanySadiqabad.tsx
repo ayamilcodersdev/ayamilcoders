@@ -1,3 +1,4 @@
+import ServiceLinks from '@/components/ServiceLinks';
 import { useLayoutEffect, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
 import SEO from '@/components/SEO';
@@ -101,13 +102,13 @@ export default function TopItCompanySadiqabad() {
     const services = [
         { icon: '🌐', title: 'Web Development', desc: 'Custom websites and web applications built with React, Next.js, and Laravel — for businesses in Sadiqabad and clients worldwide.', bg: 'linear-gradient(155deg,#1e63e0,#4f9dff)', shadow: 'rgba(41,121,242,.5)' },
         { icon: '⛓️', title: 'Blockchain & Smart Contract Development', desc: 'Solidity smart contracts and Web3 integrations for businesses looking to build on EVM-compatible blockchains.', bg: 'linear-gradient(155deg,#334155,#64748b)', shadow: 'rgba(51,65,85,.5)' },
-        { icon: '🤖', title: 'AI Development', desc: 'AI-powered tools, automation, and machine learning integrations tailored to real business workflows, not just demos.', bg: 'linear-gradient(155deg,#0369a1,#38bdf8)', shadow: 'rgba(3,105,161,.5)' },
+        { icon: '🤖', title: 'AI Development', desc: 'Custom AI agents, LLM integrations, business workflow automation and machine learning tools matched to operational needs.', bg: 'linear-gradient(155deg,#0369a1,#38bdf8)', shadow: 'rgba(3,105,161,.5)' },
         { icon: '🐞', title: 'Bug Fixing & QA', desc: 'Fast, thorough debugging and quality assurance for existing codebases — often the fastest way to unblock a stalled project.', bg: 'linear-gradient(155deg,#be123c,#fb7185)', shadow: 'rgba(190,18,60,.5)' },
     ];
 
     const faqs = [
         {
-            q: 'What is the top IT company in Sadiqabad?',
+            q: 'How should I choose an IT company in Sadiqabad?',
             a: 'Ayamil Coders is a Sadiqabad-based software house, founded July 21, 2023, offering web development, AI development, blockchain/smart contract development, and bug fixing. The company has delivered 600+ projects for clients across Pakistan and internationally, with an 87% client satisfaction rate.'
         },
         {
@@ -200,7 +201,7 @@ export default function TopItCompanySadiqabad() {
                 <div data-f>
                     <span className="section-lbl">Sadiqabad, Punjab, Pakistan</span>
                     <h1 className="sad-h1" style={{ marginTop: '14px' }}>
-                        The Top IT Company in <span>Sadiqabad</span>
+                        Your IT &amp; Software Development Partner in <span>Sadiqabad</span>
                     </h1>
                     <p className="sad-sub">
                         Ayamil Coders is a Sadiqabad-based software house and web development team building for clients across Pakistan and worldwide — web development, AI development, blockchain and smart contract development, and bug fixing, all under one roof.
@@ -322,6 +323,7 @@ export default function TopItCompanySadiqabad() {
                     </div>
                 </div>
             </section>
+        <ServiceLinks />
         </>
     );
 }

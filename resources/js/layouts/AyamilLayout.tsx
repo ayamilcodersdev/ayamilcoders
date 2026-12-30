@@ -21,6 +21,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
     // theme is read only after hydration has completed.
     const [activeTheme, setActiveTheme] = useState<'dark' | 'light'>('dark');
     const [commandOpen, setCommandOpen] = useState(false);
+    const [tickerPaused, setTickerPaused] = useState(false);
     // Load the optional tools bundle only when someone asks for it.
     // Keeping this off the initial homepage path eliminates the tools/icons CSS/JS chain.
     const [toolsEnabled, setToolsEnabled] = useState(false);
@@ -35,6 +36,12 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
             setToolsEnabled(true);
         };
         const keyboardOnDemand = (event: KeyboardEvent) => {
+            // Search is in the eager shell; it must work before the optional tools chunk loads.
+            if (!toolsEnabledRef.current && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                setCommandOpen(open => !open);
+                return;
+            }
             if (toolsEnabledRef.current || event.altKey || event.ctrlKey || event.metaKey) return;
             if (!(event.shiftKey && /^[mdcphagnsu]$/i.test(event.key))) return;
             const target = event.target as HTMLElement | null;
@@ -53,12 +60,11 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
 
     // Remove the pre-JS homepage skeleton OUTSIDE #app after React mounts.
     // Inserting arbitrary nodes into #app before hydration breaks SSR.
-    useEffect(() => {
-        const skeleton = document.getElementById('wskel');
-        const resourceFallback = document.getElementById('ayamil-resource-fallback');
-        if (!skeleton && !resourceFallback) return;
-        const frame = requestAnimationFrame(() => { skeleton?.remove(); resourceFallback?.remove(); });
-        return () => cancelAnimationFrame(frame);
+    useLayoutEffect(() => {
+        // Remove the sibling within the same commit, before it can be pushed
+        // down by the React DOM and trigger a full-screen layout shift.
+        document.getElementById('wskel')?.remove();
+        document.getElementById('ayamil-resource-fallback')?.remove();
     }, []);
 
     const { url } = usePage();
@@ -66,12 +72,12 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
 
     const isActive = (href: string) => {
         const normalized = href.replace(/\/$/, '') || '/';
-        return currentPath === normalized;
+        return currentPath === normalized || (normalized === '/services' && currentPath.startsWith('/services/'));
     };
 
     const getPageTitle = () => {
         if (currentPath === '/') return 'Home';
-        if (currentPath === '/services') return 'Services';
+        if (currentPath === '/services' || currentPath.startsWith('/services/')) return 'Services';
         if (currentPath === '/about') return 'About';
         if (currentPath === '/company-registration') return 'Company Registration';
         if (currentPath === '/careers') return 'Internship';
@@ -115,6 +121,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                 el.classList.toggle('floaty-hide', value);
             });
         };
+        let scrollFrame = 0;
         const update = (event?: Event) => {
             const active = document.querySelector<HTMLElement>('.asc.s-act')
                 || (window.innerWidth <= 639 ? document.getElementById('scr-page') : null);
@@ -137,12 +144,20 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
         };
         // Scroll events on inner elements do not bubble; capture is required.
         // A document-level listener also survives homepage portal tab changes.
-        document.addEventListener('scroll', update, { passive: true, capture: true });
-        window.addEventListener('scroll', update, { passive: true });
+        const scheduleUpdate = (event: Event) => {
+            if (scrollFrame) return;
+            scrollFrame = requestAnimationFrame(() => {
+                scrollFrame = 0;
+                update(event);
+            });
+        };
+        document.addEventListener('scroll', scheduleUpdate, { passive: true, capture: true });
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
         update();
         return () => {
-            document.removeEventListener('scroll', update, true);
-            window.removeEventListener('scroll', update);
+            cancelAnimationFrame(scrollFrame);
+            document.removeEventListener('scroll', scheduleUpdate, true);
+            window.removeEventListener('scroll', scheduleUpdate);
             clearTimeout(idleTimer);
             setHidden(false);
         };
@@ -180,7 +195,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
             // React owns the button attributes; never mutate them behind React.
             // This state update occurs in an effect, AFTER the initial hydration.
             setActiveTheme(theme === 'light' ? 'light' : 'dark');
-            const meta = document.getElementById('theme-meta');
+            const meta = document.querySelector<HTMLMetaElement>('meta#theme-meta');
             if (meta) meta.content = theme === 'dark' ? '#060d1a' : '#f8faff';
         };
         updateThemeIcons(savedTheme);
@@ -297,7 +312,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                 });
             });
         }
-        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach(link => {
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not(.ac-skip-link)').forEach(link => {
             const onAnchorClick = (event: MouseEvent) => {
                 const href = link.getAttribute('href');
                 if (!href || href === '#') return;
@@ -347,9 +362,13 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
         const spyObs = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    navAs.forEach(n => n.classList.remove('act'));
-                    const link = document.querySelector(`.nav-a[href="#${entry.target.id}"]`);
-                    if (link) link.classList.add('act');
+                    const link = Array.from(navAs).find(n => n.getAttribute('href') === '#' + entry.target.id);
+                    if (link) {
+                        navAs.forEach(n => {
+                            if (n.getAttribute('href')?.startsWith('#')) n.classList.remove('act');
+                        });
+                        link.classList.add('act');
+                    }
                 }
             });
         }, { rootMargin: '-30% 0px -60% 0px' });
@@ -441,6 +460,16 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                     #stt.floaty-hide { transform: translateY(70px) !important; opacity: 0 !important; pointer-events: none !important; }
                 }
             `}</style>
+            <a className="ac-skip-link" href={isHomePage ? "#ac-main-content" : "#scr-page"} onClick={event => {
+                const main = document.getElementById('ac-main-content') || document.getElementById('scr-page');
+                const mobileHome = window.innerWidth <= 639 && isHomePage ? document.querySelector<HTMLElement>('#mscr .asc.s-act') : null;
+                const target = mobileHome || main;
+                if (!target) return;
+                event.preventDefault();
+                if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+                target.focus({preventScroll:true});
+                target.scrollIntoView({block:'start', behavior:'instant'});
+            }}>Skip to main content</a>
             {/* ════════ MOBILE STATUS BAR ════════ */}
             <div id="sb">
                 <div className="sb-brand">
@@ -494,11 +523,11 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
     </picture>
 </div>
                 <div className="nav-links">
-                    <Link href="/" aria-label="Home" title="Home" className={`nav-a${isActive('/') ? ' act' : ''}`}><House className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Home</span><span className="nav-dot"></span></Link>
-                    <Link href="/services" prefetch="hover" aria-label="Expertise" title="Expertise" className={`nav-a${isActive('/services') ? ' act' : ''}`}><Code2 className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Expertise</span><span className="nav-dot"></span></Link>
-                    <Link href="/about" prefetch="hover" aria-label="Our Story" title="Our Story" className={`nav-a${isActive('/about') ? ' act' : ''}`}><UsersRound className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Our Story</span><span className="nav-dot"></span></Link>
-                    <Link href="/careers" prefetch="hover" aria-label="Internship" title="Internship" className={`nav-a${isActive('/careers') ? ' act' : ''}`}><BriefcaseBusiness className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Internship</span><span className="nav-dot"></span></Link>
-                    <Link href="/privacy-policy" prefetch="hover" aria-label="Privacy" title="Privacy" className={`nav-a${isActive('/privacy-policy') ? ' act' : ''}`}><ShieldCheck className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Privacy</span><span className="nav-dot"></span></Link>
+                    <Link href="/" aria-label="Home" title="Home" aria-current={isActive('/') ? 'page' : undefined} className={`nav-a${isActive('/') ? ' act' : ''}`}><House className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Home</span><span className="nav-dot"></span></Link>
+                    <Link href="/services" prefetch="hover" aria-label="Expertise" title="Expertise" aria-current={isActive('/services') ? 'page' : undefined} className={`nav-a${isActive('/services') ? ' act' : ''}`}><Code2 className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Expertise</span><span className="nav-dot"></span></Link>
+                    <Link href="/about" prefetch="hover" aria-label="Our Story" title="Our Story" aria-current={isActive('/about') ? 'page' : undefined} className={`nav-a${isActive('/about') ? ' act' : ''}`}><UsersRound className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Our Story</span><span className="nav-dot"></span></Link>
+                    <Link href="/careers" prefetch="hover" aria-label="Internship" title="Internship" aria-current={isActive('/careers') ? 'page' : undefined} className={`nav-a${isActive('/careers') ? ' act' : ''}`}><BriefcaseBusiness className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Internship</span><span className="nav-dot"></span></Link>
+                    <Link href="/privacy-policy" prefetch="hover" aria-label="Privacy" title="Privacy" aria-current={isActive('/privacy-policy') ? 'page' : undefined} className={`nav-a${isActive('/privacy-policy') ? ' act' : ''}`}><ShieldCheck className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Privacy</span><span className="nav-dot"></span></Link>
                 </div>
                 <div style={{ marginTop: '8px', width: '100%' }}>
                     <div style={{ height: '1px', background: 'linear-gradient(90deg,transparent,rgba(41,121,242,.15),transparent)', marginBottom: '8px' }}></div>
@@ -530,8 +559,8 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                     <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                         <span style={{ fontFamily: 'var(--mono)', fontSize: '10px', color: 'var(--txt3)', letterSpacing: '.1em', textTransform: 'uppercase' }}>© 2026 Ayamil Coders</span>
                         <span className="ac-topbar-status" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--txt3)' }}>
-                            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--green)', animation: 'blink 2s ease infinite', display: 'inline-block' }}></span>
-                            All systems operational
+                            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--green)', display: 'inline-block' }}></span>
+                            Remote-first engineering
                         </span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
@@ -542,9 +571,9 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                     </div>
                 </div>
 
-                <div className="twr"><div className="tin" id="tkr">
+                <div className="twr"><div className="tin" id="tkr" data-paused={tickerPaused}>
                     {[0, 1].flatMap((copy) => TICKER_ITEMS.map((item, index) => (
-                        <div className="ti" key={`${copy}-${index}`}>
+                        <div className="ti" key={`${copy}-${index}`} aria-hidden={copy === 1 ? true : undefined}>
                             {'text' in item ? (
                                 <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--green)' }}>{item.text}</span>
                             ) : (
@@ -555,10 +584,10 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                             )}
                         </div>
                     )))}
-                </div></div>
+                </div><button type="button" className="ac-ticker-pause" aria-label={tickerPaused ? 'Resume moving ticker' : 'Pause moving ticker'} onClick={() => setTickerPaused(value => !value)}>{tickerPaused ? 'Play' : 'Pause'}</button></div>
 
                 {/* DESKTOP PAGE CONTENT */}
-                <main id={!isHomePage ? "scr-page" : undefined} className={!isHomePage ? "public-page-content" : undefined}>{children}</main>
+                <main id={!isHomePage ? "scr-page" : "ac-main-content"} tabIndex={-1} className={!isHomePage ? "public-page-content" : undefined}>{children}</main>
 
                 {/* ════════ FOOTER ════════ */}
                 <footer className="footer">
@@ -699,11 +728,13 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
 
             {/* ════════ SCROLL TO TOP ════════ */}
             <button id="stt" type="button" aria-label="Scroll to top" onClick={() => {
-                const activeScr = document.querySelector<HTMLElement>('.asc.s-act');
+                const activeScr = document.querySelector<HTMLElement>('.asc.s-act')
+                    || (window.innerWidth <= 639 ? document.getElementById('scr-page') : null);
+                const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
                 if (activeScr && activeScr.scrollHeight > activeScr.clientHeight) {
-                    activeScr.scrollTo({ top: 0, behavior: 'smooth' });
+                    activeScr.scrollTo({ top: 0, behavior });
                 } else {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({ top: 0, behavior });
                 }
             }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 15l-6-6-6 6"/></svg>

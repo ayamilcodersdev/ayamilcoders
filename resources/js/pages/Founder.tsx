@@ -156,13 +156,13 @@ export default function Founder() {
         { year: 'Matric Years', title: 'First International Client Engagements', desc: 'Took on paid international client work through direct professional contacts — years before most developers finish their education.' },
         { year: '2022', title: 'The Shared Idea', desc: 'Met the person who would become the company\'s Hidden Partner and CEO. A shared idea began to take shape; she later suggested the name Ayamil, combining part of both their names.' },
         { year: 'Jul 21, 2023', title: 'Ayamil Coders Begins', desc: 'Launched Ayamil Coders in Sadiqabad, Punjab, Pakistan on July 21 — the Hidden Partner\'s birthday, a date chosen for its personal meaning.' },
-        { year: '2025 — Today', title: '600+ projects, 50+ international clients', desc: 'A 72% repeat-client rate across web development, cybersecurity, and blockchain work delivered from Sadiqabad to clients worldwide.' },
+        { year: '2025 onwards', title: '600+ projects, 50+ international clients', desc: 'A 72% repeat-client rate across web development, cybersecurity, and blockchain work delivered from Sadiqabad to clients worldwide.' },
         { year: 'What\'s Next', title: 'Pakistan\'s first blockchain platform, from Sadiqabad', desc: 'Growing into a full agency team and building toward international recognition — without moving out of the city where it all started.' },
     ];
 
     const skills = [
         { icon: '💻', title: 'Web Development', desc: 'Laravel, Core PHP, HTML5, CSS3, Bootstrap 5, Tailwind CSS, and MySQL — business sites, e-commerce, web apps, and custom admin panels.', bg: 'linear-gradient(155deg,#1e63e0,#4f9dff)', shadow: 'rgba(41,121,242,.5)' },
-        { icon: '🛡️', title: 'Cybersecurity', desc: 'Security audits, hardening, SSL setup, and DDoS protection — 2,000+ compromised websites secured and recovered.', bg: 'linear-gradient(155deg,#7c2d12,#dc2626)', shadow: 'rgba(220,38,38,.5)' },
+        { icon: '🛡️', title: 'Cybersecurity', desc: 'Security audits, hardening, SSL setup, and DDoS protection — authorized security review and maintenance.', bg: 'linear-gradient(155deg,#7c2d12,#dc2626)', shadow: 'rgba(220,38,38,.5)' },
         { icon: '⛓️', title: 'Blockchain & Web3', desc: 'Smart contracts, DApp interfaces, crypto project websites, and token presale pages across EVM-compatible chains.', bg: 'linear-gradient(155deg,#334155,#64748b)', shadow: 'rgba(51,65,85,.5)' },
     ];
 

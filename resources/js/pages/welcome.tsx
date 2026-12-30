@@ -1,3 +1,4 @@
+import ServiceLinks from '@/components/ServiceLinks';
 /**
  * resources/js/pages/Welcome.tsx
  *
@@ -119,7 +120,7 @@ const STATS_DESKTOP = [
     { n: 2000, suffix: '+', label: 'Issues Solved',       sub: 'Bugs Fixed',              counter: true },
     { n: 10,   suffix: '+', label: 'Years Experience',    sub: 'Combined Expertise',      counter: true },
     { n: 50,   suffix: '+', label: 'International Clients', sub: 'International Reach',  counter: true },
-    { n: 87,   suffix: '%', label: 'Satisfaction Rate',   sub: 'Client Retention',        counter: false, display: '87%' },
+    { n: 87,   suffix: '%', label: 'Satisfaction Rate',   sub: 'Reported Satisfaction',        counter: false, display: '87%' },
 ];
 
 /* ─────────────────────────────────────────────
@@ -496,10 +497,10 @@ export default function Welcome() {
                                     <span style={{ fontSize: '11px', fontFamily: 'var(--mono)', color: 'rgba(255,255,255,.65)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Accepting New Client Engagements</span>
                                 </div>
                                 <h1 style={{ fontFamily: 'var(--disp)', fontWeight: 800, fontSize: '26px', lineHeight: 1.1, letterSpacing: '-.02em', color: '#fff', marginBottom: '10px' }}>
-                                    We Engineer<br /><span className="shimmer-txt">Distinctive Digital</span><br />Solutions
+                                    Custom Software<br /><span className="shimmer-txt">Web &amp; AI</span><br />Engineering
                                 </h1>
                                 <p style={{ fontSize: '13px', color: 'rgba(255,255,255,.65)', lineHeight: 1.65, marginBottom: '20px' }}>
-                                    Purpose-built Web Development, Blockchain Development, AI Development, and Bug Fixing solutions for clients worldwide.
+                                    Sadiqabad-based software house for custom web development, AI automation and LLM integration, blockchain development and bug fixing.
                                 </p>
                                 <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                                     <button onClick={() => (window as any).switchTab?.(3)} className="btn-p" style={{ padding: '10px 18px', fontSize: '13px', borderRadius: '10px' }}>Request a Consultation →</button>
@@ -528,6 +529,7 @@ export default function Welcome() {
                             ))}
                         </div>
 
+                        <ServiceLinks id="mobile-engineering-service-links" />
                         {/* Mobile: compact value propositions previously visible on desktop only. */}
                         <section className="ac-mobile-section" aria-labelledby="mobile-why-title">
                             <div className="msh"><h2 className="msh-t" id="mobile-why-title">Why Work With Us</h2></div>
@@ -823,9 +825,9 @@ export default function Welcome() {
                                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--green)', animation: 'blink 2s ease infinite' }}></span>
                                 <span style={{ fontSize: '11px', fontFamily: 'var(--mono)', color: 'var(--txt3)', letterSpacing: '.06em', textTransform: 'uppercase' }}>Accepting New Client Engagements</span>
                             </div>
-                            <h1 className="hh1">We Engineer<br /><span className="shimmer-txt">Distinctive Digital</span><br />Solutions</h1>
+                            <h1 className="hh1">Custom Software<br /><span className="shimmer-txt">Web &amp; AI</span><br />Engineering</h1>
                             <p className="hdesc">
-                                A Pakistan-based technology partner delivering tailored Web Development, Blockchain Development, AI Development, and Bug Fixing solutions to international clients.
+                                Based in Sadiqabad, Pakistan, we build websites and web applications, AI agents and automation, blockchain software, and help teams resolve software bugs.
                             </p>
                             <div className="hbtns">
                                 <a href="#contact" className="btn-p">Discuss Your Project <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
@@ -1005,7 +1007,7 @@ export default function Welcome() {
                         {[
                             {
                                 q: 'What services does Ayamil Coders offer?',
-                                a: 'We offer four core services: Web Development (React, Laravel, Node.js), Blockchain Development (Solidity smart contracts, DeFi, NFT), AI Development (machine learning, automation, OpenAI integrations), and Bug Fixing for existing websites, apps, and codebases.',
+                                a: 'We offer web development (React, Laravel, Node.js), blockchain development (Solidity and Web3), AI development (AI agents, LLM integration and workflow automation), and bug fixing for existing websites, apps, and codebases.',
                             },
                             {
                                 q: 'Where is Ayamil Coders located?',
@@ -1092,6 +1094,7 @@ export default function Welcome() {
                 </section>
 
             </div>{/* end .welcome-desktop */}
+        <ServiceLinks />
         </>
     );
 }
