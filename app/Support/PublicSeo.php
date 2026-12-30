@@ -25,7 +25,7 @@ final class PublicSeo
             '/ayamil-defense' => ['title' => 'Ayamil Defense | Defensive Software Engineering & GitHub Tools', 'description' => 'Ayamil Defense is an Ayamil Coders initiative for authorized local offline defensive software audits, dependency policy, inventory and backup integrity; explore public repositories and FAQs.', 'label' => 'Ayamil Defense'],
             '/contact' => ['title' => 'Contact Ayamil Coders | Software Project Inquiries', 'description' => 'Contact Ayamil Coders to discuss custom websites, Laravel and React development, blockchain projects, AI integration or bug fixing.', 'label' => 'Contact'],
             '/ceo' => ['title' => 'The Hidden Partner | CEO of Ayamil Coders', 'description' => 'Meet the Hidden Partner, Chief Executive Officer of Ayamil Coders. She suggested the Ayamil name; the company launched on her birthday, July 21, 2023.', 'label' => 'CEO — The Hidden Partner'],
-            '/founder' => ['title' => 'Muhammad Muzamil | Founder of Ayamil Coders', 'description' => 'Learn about Muhammad Muzamil, founder and software developer behind Ayamil Coders, based in Sadiqabad, Punjab, Pakistan.', 'label' => 'Founder'],
+            FounderProfile::PATH => ['title' => FounderProfile::TITLE, 'description' => FounderProfile::DESCRIPTION, 'label' => FounderProfile::NAME, 'type' => 'profile', 'image' => self::ORIGIN.FounderProfile::SHARE_IMAGE, 'imageAlt' => FounderProfile::IMAGE_ALT, 'imageWidth' => 1200, 'imageHeight' => 1200, 'twitterCard' => 'summary'],
             '/company-registration' => ['title' => 'Company Registration & Verification | Ayamil Coders', 'description' => 'Review the public company-registration information for AYAMIL CODERS (SMC-PRIVATE) LIMITED and available verification details.', 'label' => 'Company Registration'],
             '/updates' => ['title' => 'Development Updates & Changelog | Ayamil Coders', 'description' => 'Explore Ayamil Coders development updates from October 2025 through December 2026: verified live website releases, public project milestones, and transparent repository records.', 'label' => 'Updates & Changelog'],
             '/privacy-policy' => ['title' => 'Privacy Policy | Ayamil Coders', 'description' => 'Read how Ayamil Coders handles personal information, contact details, privacy requests and related website data.', 'label' => 'Privacy Policy'],
@@ -73,7 +73,7 @@ final class PublicSeo
                     'logo' => self::ORIGIN.'/logo/ac-512.png',
                     'foundingDate' => '2023-07-21',
                     'employee' => [['@type' => 'Person', 'name' => 'Hidden Partner', 'jobTitle' => 'Chief Executive Officer', 'url' => self::ORIGIN.'/ceo']],
-                    'founder' => ['@type' => 'Person', 'name' => 'Muhammad Muzamil', 'url' => self::ORIGIN.'/founder'],
+                    'founder' => ['@id' => FounderProfile::personId()],
                     'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Sadiqabad', 'addressRegion' => 'Punjab', 'addressCountry' => 'PK'],
                     'areaServed' => ['@type' => 'Place', 'name' => 'Worldwide'],
                     'availableLanguage' => ['English', 'Urdu'],
@@ -86,6 +86,7 @@ final class PublicSeo
                         ['@id' => self::ORIGIN.'/niva-ai#webpage'],
                         ['@id' => self::ORIGIN.'/github#webpage'],
                         ['@id' => self::ORIGIN.'/ayamil-defense#webpage'],
+                        ['@id' => self::ORIGIN.FounderProfile::PATH.'#webpage'],
                     ],
                     'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Software Development Services', 'itemListElement' => [
                         ['@type' => 'OfferCatalog', 'name' => 'Custom Web Development', 'url' => self::ORIGIN.'/services/web-development'],
@@ -105,10 +106,20 @@ final class PublicSeo
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => self::ORIGIN.'/'],
         ];
         if ($seo['path'] !== '/') {
-            $items[] = ['@type' => 'ListItem', 'position' => 2, 'name' => $seo['label'], 'item' => $seo['canonical']];
+            if ($seo['path'] === FounderProfile::PATH) {
+                $items[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'About Us', 'item' => self::ORIGIN.'/about'];
+            }
+            $items[] = ['@type' => 'ListItem', 'position' => count($items) + 1, 'name' => $seo['label'], 'item' => $seo['canonical']];
         }
         $page = ['@type' => 'WebPage', '@id' => $seo['canonical'].'#webpage', 'url' => $seo['canonical'], 'name' => $seo['title'], 'description' => $seo['description'], 'inLanguage' => 'en', 'isPartOf' => ['@id' => self::ORIGIN.'/#website'], 'about' => ['@id' => self::ORIGIN.'/#organization']];
+        if ($seo['path'] === FounderProfile::PATH) {
+            $page['@type'] = 'ProfilePage';
+            $page['about'] = ['@id' => FounderProfile::personId()];
+            $page['dateModified'] = '2026-12-30';
+            $page['primaryImageOfPage'] = ['@id' => FounderProfile::imageId()];
+        }
         $entity = match ($seo['path']) {
+            FounderProfile::PATH => FounderProfile::personGraph(),
             '/careers' => [
                 '@type' => 'EducationalOccupationalProgram', '@id' => self::ORIGIN.'/careers#program',
                 'name' => 'Ayamil Coders Internship Program', 'url' => 'https://intern.ayamilcoders.com/',
@@ -148,6 +159,9 @@ final class PublicSeo
         $graph = [$page, ['@type' => 'BreadcrumbList', '@id' => $seo['canonical'].'#breadcrumb', 'itemListElement' => $items]];
         if ($entity !== null) {
             $graph[] = $entity;
+        }
+        if ($seo['path'] === FounderProfile::PATH) {
+            $graph[] = FounderProfile::imageGraph();
         }
         return ['@context' => 'https://schema.org', '@graph' => $graph];
     }

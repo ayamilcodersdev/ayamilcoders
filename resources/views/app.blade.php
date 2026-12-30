@@ -35,7 +35,7 @@
          Optional loading avoids late layout shifts on slow connections. -->
     <link rel="preload" href="/fonts/manrope-variable-latin-v23.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/dm-sans-variable-latin-v17.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/font-faces.css?v=1">
+    <style>{!! file_get_contents(public_path('css/font-faces.css')) !!}</style>
 
     <!-- Favicons -->
     <link rel="icon" href="/logo/favicon.ico?v=2026" sizes="any">
@@ -45,14 +45,28 @@
     @php($seoBootstrap = \App\Support\PublicSeo::forRequest(request()))
     @include('partials.seo-bootstrap')
 
+    {{-- Match the exact responsive portrait requested by the initial React render. --}}
+    @if(($seoBootstrap['path'] ?? null) === \App\Support\FounderProfile::PATH)
+        <link rel="preload" as="image" imagesrcset="{{ \App\Support\FounderProfile::SMALL_PORTRAIT }} 480w, {{ \App\Support\FounderProfile::PORTRAIT }} 960w" imagesizes="(max-width: 560px) calc(100vw - 48px), (max-width: 800px) 520px, 500px">
+    @endif
+
+    {{-- Inertia's page resolver awaits the route module before mounting.
+         Hint the current public module up front; never eager-load the whole catalogue. --}}
+    @if($seoBootstrap && isset($page['component']) && !\Illuminate\Support\Facades\Vite::isRunningHot())
+        @php($entry = 'resources/js/pages/'.($page['component'] === 'Welcome' ? 'welcome' : $page['component']).'.tsx')
+        @if(\Illuminate\Support\Facades\Vite::manifestHash() && is_file(resource_path(substr($entry, strlen('resources/')))))
+            <link rel="modulepreload" href="{{ \Illuminate\Support\Facades\Vite::asset($entry) }}">
+        @endif
+    @endif
+
     @viteReactRefresh
     @vite([
-        'resources/css/app.css',
+        $seoBootstrap ? 'resources/css/public.css' : 'resources/css/app.css',
         'resources/js/app.tsx'
     ])
 
     {{-- V34: one shared stylesheet, after Vite CSS for unchanged cascade order. --}}
-    <link rel="stylesheet" href="/css/shared.css?v=35-a11y">
+    <link rel="stylesheet" href="/css/shared.min.css?v=36-performance">
 
     {{-- Fallback metadata is rendered directly by Blade, then Inertia can add SSR head tags. --}}
     @include('partials.seo-fallback')

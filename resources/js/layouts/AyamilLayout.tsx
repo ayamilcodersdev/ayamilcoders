@@ -72,13 +72,14 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
 
     const isActive = (href: string) => {
         const normalized = href.replace(/\/$/, '') || '/';
-        return currentPath === normalized || (normalized === '/services' && currentPath.startsWith('/services/'));
+        return currentPath === normalized || (normalized === '/services' && currentPath.startsWith('/services/')) || (normalized === '/about' && currentPath === '/muhammad-muzamil');
     };
 
     const getPageTitle = () => {
         if (currentPath === '/') return 'Home';
         if (currentPath === '/services' || currentPath.startsWith('/services/')) return 'Services';
         if (currentPath === '/about') return 'About';
+        if (currentPath === '/muhammad-muzamil') return 'Muhammad Muzamil';
         if (currentPath === '/company-registration') return 'Company Registration';
         if (currentPath === '/careers') return 'Internship';
         if (currentPath === '/niva-ai') return 'Niva AI';
@@ -95,6 +96,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
     };
 
     const isHomePage = currentPath === '/';
+    const isFounderProfile = currentPath === '/muhammad-muzamil';
 
 
     // Clear route-specific overlays and retained mobile scroll positions before
@@ -571,7 +573,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                     </div>
                 </div>
 
-                <div className="twr"><div className="tin" id="tkr" data-paused={tickerPaused}>
+                {!isFounderProfile && <div className="twr"><div className="tin" id="tkr" data-paused={tickerPaused}>
                     {[0, 1].flatMap((copy) => TICKER_ITEMS.map((item, index) => (
                         <div className="ti" key={`${copy}-${index}`} aria-hidden={copy === 1 ? true : undefined}>
                             {'text' in item ? (
@@ -584,7 +586,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                             )}
                         </div>
                     )))}
-                </div><button type="button" className="ac-ticker-pause" aria-label={tickerPaused ? 'Resume moving ticker' : 'Pause moving ticker'} onClick={() => setTickerPaused(value => !value)}>{tickerPaused ? 'Play' : 'Pause'}</button></div>
+                </div><button type="button" className="ac-ticker-pause" aria-label={tickerPaused ? 'Resume moving ticker' : 'Pause moving ticker'} onClick={() => setTickerPaused(value => !value)}>{tickerPaused ? 'Play' : 'Pause'}</button></div>}
 
                 {/* DESKTOP PAGE CONTENT */}
                 <main id={!isHomePage ? "scr-page" : "ac-main-content"} tabIndex={-1} className={!isHomePage ? "public-page-content" : undefined}>{children}</main>
@@ -620,6 +622,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                             <div className="fct">Company</div>
                             <ul className="flinks">
                                 <li><Link href="/ceo">Our CEO · Hidden Partner</Link></li>
+                                <li><Link href="/muhammad-muzamil">Muhammad Muzamil · Founder</Link></li>
                                 <li><Link href="/about">Our Story</Link></li>
                                 <li><Link href="/company-registration">Company Registration</Link></li>
                                 <li><Link href="/top-it-company-sadiqabad">IT Company in Sadiqabad</Link></li>
@@ -741,7 +744,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
             </button>
 
             {/* ════════ LEGAL PILL (Mobile) ════════ */}
-            <button id="legal-pill" type="button" onClick={() => { document.getElementById('legal-overlay')?.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('legal-sheet-close')?.focus(); }} aria-label="Legal pages" aria-haspopup="dialog">
+            <button id="legal-pill" type="button" onClick={() => { document.getElementById('legal-overlay')?.classList.add('open'); document.body.style.overflow = 'hidden'; document.getElementById('legal-sheet-close')?.focus(); }} aria-label="Legal & Policies" aria-haspopup="dialog">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 Legal &amp; Policies
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9l6 6 6-6"/></svg>

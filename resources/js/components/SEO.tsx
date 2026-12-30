@@ -9,6 +9,12 @@ interface PublicSeoData {
     path: string;
     label: string;
     graph?: object;
+    type?: string;
+    image?: string;
+    imageAlt?: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    twitterCard?: string;
 }
 interface SEOProps {
     title?: string;
@@ -38,6 +44,10 @@ export default function SEO({
     const pageDescription = publicSeo?.description || description;
     const canonical = publicSeo?.canonical || url;
     const robots = publicSeo?.robots || 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1';
+    const socialImage = publicSeo?.image || image;
+    const socialImageAlt = publicSeo?.imageAlt || BRAND_ALT;
+    const socialType = publicSeo?.type || type;
+    const twitterCard = publicSeo?.twitterCard || 'summary';
 
     useEffect(() => {
         // Keep server-rendered WebPage/BreadcrumbList schema synchronized
@@ -78,19 +88,21 @@ export default function SEO({
             <meta head-key="robots" name="robots" content={robots} />
             <meta head-key="author" name="author" content="Ayamil Coders" />
             <link head-key="canonical" rel="canonical" href={canonical} />
-            <meta head-key="og-type" property="og:type" content={type} />
+            <meta head-key="og-type" property="og:type" content={socialType} />
             <meta head-key="og-site-name" property="og:site_name" content="Ayamil Coders" />
             <meta head-key="og-locale" property="og:locale" content="en_US" />
             <meta head-key="og-url" property="og:url" content={canonical} />
             <meta head-key="og-title" property="og:title" content={pageTitle} />
             <meta head-key="og-description" property="og:description" content={pageDescription} />
-            <meta head-key="og-image" property="og:image" content={image} />
-            <meta head-key="og-image-alt" property="og:image:alt" content={BRAND_ALT} />
-            <meta head-key="twitter-card" name="twitter:card" content="summary" />
+            <meta head-key="og-image" property="og:image" content={socialImage} />
+            <meta head-key="og-image-alt" property="og:image:alt" content={socialImageAlt} />
+            {publicSeo?.imageWidth && <meta head-key="og-image-width" property="og:image:width" content={String(publicSeo.imageWidth)} />}
+            {publicSeo?.imageHeight && <meta head-key="og-image-height" property="og:image:height" content={String(publicSeo.imageHeight)} />}
+            <meta head-key="twitter-card" name="twitter:card" content={twitterCard} />
             <meta head-key="twitter-title" name="twitter:title" content={pageTitle} />
             <meta head-key="twitter-description" name="twitter:description" content={pageDescription} />
-            <meta head-key="twitter-image" name="twitter:image" content={image} />
-            <meta head-key="twitter-image-alt" name="twitter:image:alt" content={BRAND_ALT} />
+            <meta head-key="twitter-image" name="twitter:image" content={socialImage} />
+            <meta head-key="twitter-image-alt" name="twitter:image:alt" content={socialImageAlt} />
             {schema && (
                 <script head-key="page-jsonld" type="application/ld+json">
                     {JSON.stringify(schema).replace(/</g, '\\u003c')}

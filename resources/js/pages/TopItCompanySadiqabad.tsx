@@ -17,7 +17,7 @@ import PremiumIcon from '@/components/PremiumIcon';
 // Deliberately NOT keyword-stuffed: modern search and AI answer
 // engines reward clear, well-structured, factual content and
 // penalize repetitive keyword text. Every stat here matches what's
-// already published on /about, /founder, and /ceo — consistency
+// already published on /about, /muhammad-muzamil, and /ceo — consistency
 // across pages is itself an E-E-A-T/trust signal.
 // ════════════════════════════════════════════════════════════════
 
@@ -143,7 +143,7 @@ export default function TopItCompanySadiqabad() {
                 url: pageUrl,
                 logo: 'https://ayamilcoders.com/logo/ac-512.png',
                 foundingDate: '2023-07-21',
-                founder: { '@type': 'Person', name: 'Muhammad Muzamil' },
+                founder: { '@id': 'https://ayamilcoders.com/muhammad-muzamil#person' },
                 email: 'info@ayamilcoders.com',
                 telephone: '+92-312-759-2672',
                 address: {
@@ -264,7 +264,7 @@ export default function TopItCompanySadiqabad() {
                             Verifiable Details. Direct Communication.
                         </h2>
                         <p style={{ fontSize: '14px', color: 'var(--txt2)', lineHeight: 1.75 }}>
-                            Transparency is part of how Ayamil Coders operates — the same contact details and founding information appear consistently across every page of this site.
+                            Transparency is part of how Ayamil Coders operates — the same contact details and founding information appear consistently across every page of this site. Meet <Link href="/muhammad-muzamil" style={{color:"var(--blue-lt)",fontWeight:700,textDecoration:"underline",textUnderlineOffset:"4px"}}>Muhammad Muzamil, our founder and lead developer</Link>.
                         </p>
                     </div>
                     <div data-f data-fd="1" className="sad-addr-card">

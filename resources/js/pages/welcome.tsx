@@ -1,4 +1,5 @@
 import ServiceLinks from '@/components/ServiceLinks';
+import { Link } from '@inertiajs/react';
 /**
  * resources/js/pages/Welcome.tsx
  *
@@ -90,7 +91,7 @@ const TEAM = [
         desc: 'Chief Executive Officer and the person who suggested the name Ayamil. Her vision helped shape a shared idea into a company; her identity remains private by choice.',
     },
     {
-        initials: 'MM', name: 'Muhammad Muzamil', role: 'Founder',
+        initials: 'MM', name: 'Muhammad Muzamil', role: 'Founder & Lead Developer',
         roleColor: 'var(--blue-lt)',
         bg: 'linear-gradient(135deg,#0b2d6e,#1248a8,#2979f2)',
         avatarBg: 'linear-gradient(135deg,#0d2f8c,#2979f2,#5a9af5)',
@@ -685,6 +686,7 @@ export default function Welcome() {
                                         <div className="tmc-n">{member.name}</div>
                                         <div className="tmc-r" style={{ color: member.roleColor }}>{member.role}</div>
                                         <p className="tmc-d">{member.desc}</p>
+                                        {member.name === 'Muhammad Muzamil' && <Link href="/muhammad-muzamil" style={{display:'inline-block',color:'var(--blue-lt)',fontWeight:700,fontSize:'12px',marginTop:'9px',textDecoration:'underline',textUnderlineOffset:'4px'}}>View Muhammad Muzamil’s profile →</Link>}
                                     </div>
                                 </div>
                             ))}
@@ -987,6 +989,7 @@ export default function Welcome() {
                                     <div style={{ fontFamily: 'var(--disp)', fontWeight: 700, fontSize: '15px', color: 'var(--txt)' }}>{member.name}</div>
                                     <div style={{ fontSize: '12px', fontFamily: 'var(--mono)', color: member.roleColor, margin: '3px 0 9px' }}>{member.role}</div>
                                     <p style={{ fontSize: '13px', color: 'var(--txt3)', lineHeight: 1.65 }}>{member.desc}</p>
+                                    {member.name === 'Muhammad Muzamil' && <Link href="/muhammad-muzamil" style={{display:'inline-block',color:'var(--blue-lt)',fontWeight:700,fontSize:'12px',marginTop:'9px',textDecoration:'underline',textUnderlineOffset:'4px'}}>View Muhammad Muzamil’s profile →</Link>}
                                 </div>
                             </article>
                         ))}

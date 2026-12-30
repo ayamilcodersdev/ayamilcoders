@@ -23,7 +23,7 @@ import PremiumIcon from '@/components/PremiumIcon';
 //      verification questions.
 //
 // Same E-E-A-T discipline as the Sadiqabad page: every stat here
-// matches what's already published on /about, /founder, /ceo, and
+// matches what's already published on /about, /muhammad-muzamil, /ceo, and
 // /top-it-company-sadiqabad — consistency across pages is itself a
 // trust signal for both traditional SEO and AI answer engines
 // (AEO/GEO/LLMO).
@@ -155,7 +155,7 @@ export default function BestSoftwareHousePakistan() {
                 url: pageUrl,
                 logo: 'https://ayamilcoders.com/logo/ac-512.png',
                 foundingDate: '2023-07-21',
-                founder: { '@type': 'Person', name: 'Muhammad Muzamil' },
+                founder: { '@id': 'https://ayamilcoders.com/muhammad-muzamil#person' },
                 email: 'info@ayamilcoders.com',
                 telephone: '+92-312-759-2672',
                 address: {

@@ -21,6 +21,8 @@ Disallow: /up$
 
 # Explicit crawler groups must repeat private path exclusions.
 # Google-Extended is an AI-use control, not an indexing/ranking booster.
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
 User-agent: GPTBot
 Allow: /
 Disallow: /auth/

@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build && vite build --ssr",
+        "build": "node tools/build-shared-css.mjs && vite build && vite build --ssr",
         "build:ssr": "npm run build",
         "dev": "vite",
         "format": "prettier --write resources/",

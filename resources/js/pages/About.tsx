@@ -219,12 +219,12 @@ export default function About() {
         {
             initials: 'MM',
             name: 'Muhammad Muzamil',
-            role: 'Founder',
+            role: 'Founder & Lead Developer',
             roleColor: 'var(--blue-lt)',
             bg: 'linear-gradient(135deg,#0d2f8c,#1248a8,#2979f2)',
             avBg: 'linear-gradient(135deg,#0d2f8c,#2979f2,#5a9af5)',
-            desc: 'Visionary behind Ayamil Coders. Full-stack developer, blockchain architect, and the public-facing leader driving every client engagement since July 2023.',
-            tags: [['tb', 'Laravel'], ['tg', 'Blockchain'], ['tp', 'React']],
+            desc: 'Founder and lead developer of Ayamil Coders, guiding the company’s software development direction and representing its work publicly.',
+            tags: [['tb', 'Software'], ['tg', 'Web Development'], ['tp', 'Founder']],
             showBadge: true,
         },
         {
@@ -376,14 +376,7 @@ export default function About() {
                     'AI Development', 'Machine Learning', 'Python', 'OpenAI API Integration',
                     'Bug Fixing', 'Debugging', 'Code Review', 'Software QA',
                 ],
-                founder: {
-                    '@type': 'Person',
-                    '@id': 'https://ayamilcoders.com/about#muhammad-muzamil',
-                    name: 'Muhammad Muzamil',
-                    jobTitle: 'Founder & Full-Stack/Blockchain Developer',
-                    description: 'Founder of Ayamil Coders; full-stack developer and blockchain architect leading client engagements since July 2023.',
-                    worksFor: { '@id': 'https://ayamilcoders.com/#organization' },
-                },
+                founder: { '@id': 'https://ayamilcoders.com/muhammad-muzamil#person' },
                 employee: [
                     {
                         '@type': 'Person',
@@ -670,6 +663,11 @@ export default function About() {
                                         <span key={label} className={`tag ${cls}`}>{label}</span>
                                     ))}
                                 </div>
+                                {member.name === 'Muhammad Muzamil' && (
+                                    <Link href="/muhammad-muzamil" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '14px', fontSize: '12.5px', fontWeight: 700, color: 'var(--blue-lt)', textDecoration: 'underline', textUnderlineOffset: '4px' }}>
+                                        View Muhammad Muzamil’s profile →
+                                    </Link>
+                                )}
                                 {member.name === 'Hidden Partner' && (
                                     <Link href="/ceo" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '14px', fontSize: '12.5px', fontWeight: 600, color: '#a78bfa', textDecoration: 'none' }}>
                                         Learn more about our CEO →

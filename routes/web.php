@@ -102,18 +102,16 @@ Route::get('/ceo', function () {
     return Inertia::render('Ceo');
 })->name('ceo');
 
-// Preserve old founder URL from historical search traffic without duplicate content.
-Route::redirect('/about/muhammad-muzamil', '/founder', 301);
-
-// Founder page — NOT linked from navbar/footer/legal sheet on purpose.
-// Reachable only via direct URL: /founder
-Route::get('/founder', function () {
-    return Inertia::render('Founder');
-})->name('founder');
+// One canonical, public founder identity. Historic URLs remain permanent redirects.
+Route::redirect('/founder', \App\Support\FounderProfile::PATH, 301);
+Route::redirect('/about/muhammad-muzamil', \App\Support\FounderProfile::PATH, 301);
+Route::get(\App\Support\FounderProfile::PATH, fn () => Inertia::render('Founder', [
+    'profile' => \App\Support\FounderProfile::data(),
+]))->name('founder');
 
 // Top IT Company in Sadiqabad — local SEO landing page.
 // This one IS meant to be discoverable: linked in the footer and
-// included in the sitemap (unlike /founder above).
+// included in the sitemap.
 Route::get('/top-it-company-sadiqabad', function () {
     return Inertia::render('TopItCompanySadiqabad');
 })->name('sadiqabad-it-company');
