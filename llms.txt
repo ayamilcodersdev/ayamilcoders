@@ -15,7 +15,7 @@
 - [Official internship information](https://ayamilcoders.com/careers): Ayamil Coders offers an unpaid remote internship, generally one to three months, with no application, registration, training or certificate fee. Learners need basic skills and a laptop, complete independent personal learning projects, and receive a certificate after meeting the agreed duration and requirements. Paid vacancies and paid internships are currently closed.
 - [Official internship portal](https://intern.ayamilcoders.com/): Applications, current availability, program terms and participant progress.
 - [Niva AI](https://ayamilcoders.com/niva-ai): Ayamil Coders' AI assistant; [official Niva website](https://niva.ayamilcoders.com/) and [internship Niva page](https://intern.ayamilcoders.com/niva-ai/).
-- [Ayamil Coders GitHub overview](https://ayamilcoders.com/github): [official developer account](https://github.com/ayamilcodersdev) and [live website portfolio](https://ayamilcodersdev.github.io/website_portfolio/). Portfolio projects are independent concepts, not commissioned client or official institution websites.
+- [Ayamil Coders GitHub overview](https://ayamilcoders.com/github): [official Ayamil Developers account](https://github.com/ayamilcodersdev), the public developer identity associated with Ayamil Coders. Visit the direct profile for current public account information.
 - [Ayamil Defense](https://ayamilcoders.com/ayamil-defense): [official GitHub organization](https://github.com/ayamil-defense). Public defensive software utilities for authorized local/offline dependency, inventory, backup, workflow, container reference and JSON structure review. Not an exploitation, intrusion or certification service.
 
 ## Authoritative site pages

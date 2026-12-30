@@ -26,7 +26,7 @@ class SitemapController extends Controller
             '/ceo' => '2026-10-13',
             '/founder' => '2026-10-13',
             '/company-registration' => '2026-09-24',
-            '/updates' => '2026-10-12',
+            '/updates' => '2026-12-30',
             '/privacy-policy' => '2026-12-30',
             '/terms' => '2025-01-01',
             '/refund-policy' => '2025-01-01',

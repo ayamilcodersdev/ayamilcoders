@@ -29,6 +29,10 @@ const faq = [
     ['What languages can I use?', 'English, Urdu and Hindi are supported for communication and learning guidance.'],
     ['Does an internship guarantee a paid position?', 'No. The internship is for learning; a paid role is not guaranteed. Any future opportunity would be communicated separately.'],
     ['Where do I apply or check my progress?', 'Use the official Ayamil Coders Internship Portal. This main website provides program information only and does not collect internship applications.'],
+    ['Can I apply as a complete beginner?', 'The internship requires basic knowledge in the chosen field. If you are new to it, first practice the foundational skills before applying.'],
+    ['What kind of work will I submit?', 'You will work on personal learning tasks relevant to your track. Your own code and documentation can form a portfolio of work; follow the assignment submission instructions in the portal.'],
+    ['Can I request time off or an extension?', 'Yes. Leave and extension requests are handled through the official internship portal, subject to the applicable program process.'],
+    ['Is a paid internship or full-time job open?', 'Paid internships and paid vacancies are currently closed. Eligible applicants can explore the unpaid remote program through the internship portal.'],
 ] as const;
 
 export default function Careers() {
@@ -117,6 +121,11 @@ export default function Careers() {
                             <li><strong>Completion:</strong> finish the agreed duration and requirements for a certificate, at no fee.</li>
                         </ul>
                     </div>
+                </section>
+                <div className="divider"/>
+                <section className="sp intern-split" id="learning-experience">
+                    <div><span className="section-lbl">Learning experience</span><h2>Practice, review, improve.</h2><p>A learning assignment should help you understand the subject through practical work, not just reproduce a solution. Use the tasks as opportunities to develop your own implementation, document your approach and identify what you still need to learn.</p><p style={{marginTop:16}}>The program is structured around your agreed term and selected learning track. Reviews and progress records are available through the official portal.</p></div>
+                    <div><span className="section-lbl">Prepare before applying</span><h2>Make the most of your time.</h2><ul className="intern-list"><li><strong>Choose a track:</strong> identify a field in which you already have introductory knowledge.</li><li><strong>Set up your tools:</strong> make sure you can work remotely on your laptop with a dependable internet connection.</li><li><strong>Build independently:</strong> practice creating, testing and documenting your own work.</li><li><strong>Use the portal:</strong> read the current availability, requirements and agreed offer details before starting.</li></ul></div>
                 </section>
                 <div className="divider"/>
                 <section className="sp" id="application-process">

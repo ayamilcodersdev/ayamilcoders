@@ -10,12 +10,12 @@
                 @case('/careers')
                     <h1>Ayamil Coders Internship Program</h1>
                     <p>Ayamil Coders, a software company based in Sadiqabad, Rahim Yar Khan, Punjab, Pakistan, offers an unpaid remote internship program. The agreed term is generally one to three months. There are no application, registration, training or certificate fees.</p>
-                    <p>Learning tracks include website development, UI/UX, AI, data science, AI algorithms and blockchain. Basic knowledge and a laptop are required. Learners complete independent personal projects, not unpaid company or client work. Certificates are available after meeting the agreed term and requirements.</p>
+                    <p>Learning tracks include website development, UI/UX, AI, data science, AI algorithms and blockchain. Basic knowledge and a laptop are required. Learners complete independent personal projects, not unpaid company or client work. Certificates are available after meeting the agreed term and requirements. Participants need a laptop and internet connection, learn independently and use the official portal for assignments, reviews, leave requests and progress.</p>
                     <p>Paid vacancies and paid internships are currently closed. For unpaid internship availability, terms and applications, visit the <a href="https://intern.ayamilcoders.com/">official Ayamil Coders Internship Portal</a>.</p>
                     @break
                 @case('/niva-ai')
                     <h1>Niva AI – Ayamil Coders AI assistant</h1>
-                    <p>Niva is Ayamil Coders' AI assistant, not a human employee. Niva helps explain company information and support relevant information workflows. Official decisions remain subject to the appropriate company process.</p>
+                    <p>Niva is Ayamil Coders' AI assistant, not a human employee. Niva helps explain company information and support relevant information workflows. Official decisions remain subject to the appropriate company process. Niva has an illustrative AI-generated visual identity, not a real employee. Check current terms and official decisions using the company website and relevant portal.</p>
                     <ul>
                         <li><a href="https://niva.ayamilcoders.com/">Official Niva AI website</a></li>
                         <li><a href="https://intern.ayamilcoders.com/niva-ai/">Official internship portal Niva profile</a></li>
@@ -23,18 +23,13 @@
                     </ul>
                     @break
                 @case('/github')
-                    <h1>Ayamil Coders GitHub profile and website portfolio</h1>
-                    <p>The official public developer profile is <a href="https://github.com/ayamilcodersdev">ayamilcodersdev on GitHub</a>. The <a href="https://ayamilcodersdev.github.io/website_portfolio/">live website portfolio</a> showcases independent concepts, not official institution websites or commissioned client projects.</p>
-                    <ul>
-                        <li><a href="https://ayamilcodersdev.github.io/school_websites/">Education website concepts</a></li>
-                        <li><a href="https://ayamilcodersdev.github.io/sports_websites/">Sports and fitness website concepts</a></li>
-                        <li><a href="https://ayamilcodersdev.github.io/pharmacy_websites/">Pharmacy website concepts</a></li>
-                        <li><a href="https://ayamilcodersdev.github.io/real_estate_websites/">Real estate website concepts</a></li>
-                    </ul>
+                    <h1>Ayamil Developers on GitHub</h1>
+                    <p>Ayamil Developers is the official public developer identity of Ayamil Coders. The exact account handle is <a href="https://github.com/ayamilcodersdev">ayamilcodersdev on GitHub</a>.</p>
+                    <p>Use the direct link to explore the public account profile and development activity, and verify the official identity. The account is separate from Ayamil Defense and does not represent confidential client work. Business inquiries should use the <a href="/contact">official company contact page</a>.</p>
                     @break
                 @case('/ayamil-defense')
                     <h1>Ayamil Defense – Defensive software engineering</h1>
-                    <p>Ayamil Defense is an Ayamil Coders initiative publishing software utilities for authorized local evidence inspection, not unauthorized scans, exploitation, or security certification. Explore the <a href="https://github.com/ayamil-defense">official GitHub organization</a>.</p>
+                    <p>Ayamil Defense is an Ayamil Coders initiative publishing software utilities for authorized local evidence inspection, not unauthorized scans, exploitation, or security certification. Explore the <a href="https://github.com/ayamil-defense">official GitHub organization</a>. These utilities support reproducible review of approved release records and trusted backup baselines. Reports identify evidence for investigation, not automatic fixes or security guarantees.</p>
                     <ul>
                         <li><a href="https://github.com/ayamil-defense/python-dependency-lock-audit">Python Dependency Lock Audit</a></li>
                         <li><a href="https://github.com/ayamil-defense/sbom-inventory-diff">SBOM Inventory Diff</a></li>

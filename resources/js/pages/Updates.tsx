@@ -7,7 +7,7 @@ import {
 import SEO from '@/components/SEO';
 
 /**
- * Ayamil Coders — public, accessible 13-month retrospective.
+ * Ayamil Coders — public, accessible development retrospective.
  *
  * Evidence rules (important for trust + SEO):
  * 1. "Repository record" means the date is supported by a public Git commit.
@@ -15,7 +15,9 @@ import SEO from '@/components/SEO';
  *    production deployment has NOT been independently confirmed.
  * 3. "Framework record" refers to the underlying Laravel starter-kit history;
  *    do not describe it as an Ayamil Coders-specific release.
- * 4. Unverified months intentionally have an archive-gap message. Do NOT
+ * 4. "Public project record" identifies related Ayamil projects, not main-site deployments.
+ * 5. "Live website update" is reserved for changes verified on the public site.
+ * 6. Unverified months intentionally have an archive-gap message. Do NOT
  *    invent issue resolutions or backdate updates simply to fill the calendar.
  *
  * When verifying a release, update its evidence and the visible dates together.
@@ -23,7 +25,7 @@ import SEO from '@/components/SEO';
  */
 
 type Category = 'feature' | 'fix' | 'performance' | 'security' | 'experience' | 'foundation';
-type Evidence = 'repository' | 'framework' | 'prepared';
+type Evidence = 'repository' | 'framework' | 'prepared' | 'project' | 'live';
 type Change = {
     title: string;
     detail: string;
@@ -31,6 +33,7 @@ type Change = {
     category: Category;
     evidence: Evidence;
     commit?: string;
+    sourceUrl?: string;
 };
 type Month = {
     id: string;
@@ -39,11 +42,34 @@ type Month = {
     entries: Change[];
 };
 
-const REPO = 'https://github.com/516hackers/ayamilcoders/commit/';
+const REPO = 'https://github.com/ayamilcodersdev/ayamilcoders/commit/';
 const months: Month[] = [
+    {
+        id: '2026-12', title: 'December 2026', summary: 'Public resources, official links, developer documentation, and project milestones',
+        entries: [
+            { date: '2026-12-30', title: 'Internship information and official application route', detail: 'The Careers page was reorganized around the unpaid, remote learning program. It explains eligibility, fees, duration and the official internship portal; the former direct job application flow is no longer offered.', category: 'feature', evidence: 'live', sourceUrl: '/careers' },
+            { date: '2026-12-30', title: 'Dedicated Niva AI, Developers and Defense information', detail: 'New first-party pages describe the Niva AI assistant, the official GitHub developer account and the Ayamil Defense defensive-software initiative. The pages link readers to their respective official destinations.', category: 'feature', evidence: 'live', sourceUrl: '/niva-ai' },
+            { date: '2026-12-30', title: 'Search metadata and content discovery expanded', detail: 'The new resources were included in public navigation and the sitemap, with canonical URLs, structured page descriptions, visible FAQs and a concise machine-readable site guide. These are discoverability improvements, not a promise of search ranking or indexing.', category: 'experience', evidence: 'live', sourceUrl: '/sitemap.xml' },
+            { date: '2026-12-28', title: 'Defensive software review tools improved', detail: 'The Backup Integrity Verifier gained an optional report ranking the impact of changes by subtree. This is an offline public project milestone, separate from main-website deployment.', category: 'security', evidence: 'project', sourceUrl: 'https://github.com/ayamil-defense/backup-integrity-verifier/commit/dd2657451f357c1efbcc9ddc4b97ddf81941ed4c' },
+            { date: '2026-12-26', title: 'Offline Python dependency audit published', detail: 'Version 1.0.0 of the Python Dependency Lock Audit was published in the Ayamil Defense collection to review local dependency declarations. It is a standalone tool, not an online scanner or website release.', category: 'security', evidence: 'project', sourceUrl: 'https://github.com/ayamil-defense/python-dependency-lock-audit/commit/f6538de740577fc713752ab0c05be8b5c5fab750' },
+            { date: '2026-12-24', title: 'Website concept gallery expanded', detail: 'Four additional independent website concepts were indexed in the public portfolio. These are design and engineering demonstrations, not claims of commissioned client work or official customer websites.', category: 'feature', evidence: 'project', sourceUrl: 'https://github.com/ayamilcodersdev/website_portfolio/commit/b7de1c0080b544aa49393e594e84e34e3f6114b3' },
+            { date: '2026-12-19', title: 'Niva AI prototype branding updated', detail: 'The public companion-app prototype documentation and Android display name were updated to Niva. This refers to the prototype repository rather than an app-store release.', category: 'experience', evidence: 'project', sourceUrl: 'https://github.com/ayamilcodersdev/buddy-app/commit/ea047a2ba41013a4a7f455561be18fcdc9dfecd0' },
+            { date: '2026-12-19', title: 'Portfolio browsing refined', detail: 'The independent website portfolio gained refreshed gallery presentation and category browsing, improving discovery of example interfaces and live demonstrations.', category: 'experience', evidence: 'project', sourceUrl: 'https://github.com/ayamilcodersdev/website_portfolio/commit/8fca4d8216259cbdc6dbfabc4cc66b69eb47fcde' },
+            { date: '2026-12-18', title: 'Main website engineering guide expanded', detail: 'The website repository documentation was expanded with a Laravel and React request-flow diagram, a linked file map, setup steps and troubleshooting guidance.', category: 'foundation', evidence: 'repository', commit: '2dfe5ff50292f35bd25c3e61209efc33802b144b' },
+            { date: '2026-12-18', title: 'Developer-account references refreshed', detail: 'Main website documentation links were corrected following the GitHub developer-account rename, helping maintain accurate references to the official account.', category: 'fix', evidence: 'repository', commit: '9996c76eda4ab2c45169ddfaf2523972b3413d40' },
+        ],
+    },
+    {
+        id: '2026-11', title: 'November 2026', summary: 'Archive coverage review',
+        entries: [],
+    },
     {
         id: '2026-10', title: 'October 2026', summary: 'Experience, reliability, and presentation refinements',
         entries: [
+            { date: '2026-10-13', title: 'Hashed assets cached and duplicate styles removed', detail: 'The website repository removed a redundant shared CSS import, loaded the shared stylesheet once and restricted long-lived cache headers to hashed build assets.', category: 'performance', evidence: 'repository', commit: '7a0a5ef84c39dc4353612ef0e04f28283855a2b8' },
+            { date: '2026-10-13', title: 'Theme readability and mobile layout refinements', detail: 'Shared layout styles were extracted for earlier loading. Form-control color schemes, muted text contrast, touch navigation and the mobile page shell received targeted adjustments.', category: 'experience', evidence: 'repository', commit: '407b376e6e546cb6d931c28a2808f6b2779b5b51' },
+            { date: '2026-10-13', title: 'Server-rendered search metadata improved', detail: 'The Blade layout began rendering fallback metadata directly alongside Inertia-managed page metadata, so public information can be discovered when JavaScript rendering is unavailable.', category: 'fix', evidence: 'repository', commit: '382822f94fa2606bc66a63f2b424f9a83f6937d6' },
+            { date: '2026-10-13', title: 'Command palette, navigation and footer consolidated', detail: 'The repository introduced a leaner command workspace, compact desktop and tablet navigation, keyboard focus styling and progressively expandable footer navigation.', category: 'feature', evidence: 'repository', commit: '4936964de8e10fae64e9f2bcef1a3e292d7120ff' },
             { date: '2026-10-12', title: 'Command Center and navigation experiments prepared', detail: 'Earlier prototypes explored interactive engineering pages, guided navigation and a Command Center. The separate prototypes were subsequently consolidated into the Command Center; live deployment is not independently confirmed.', category: 'feature', evidence: 'prepared' },
             { date: '2026-10-12', title: 'Mobile content and inquiry feedback', detail: 'Prepared additional mobile guidance and restored visible success/error toast feedback to the homepage inquiry flow.', category: 'experience', evidence: 'prepared' },
             { date: '2026-10-12', title: 'React navigation and DOM safety review', detail: 'Prepared safer React-managed form states, internal link consistency, and first-visit/hydration compatibility improvements.', category: 'fix', evidence: 'prepared' },
@@ -137,6 +163,7 @@ const categoryLabels: Record<Category, string> = {
 };
 const evidenceLabels: Record<Evidence, string> = {
     repository: 'Repository record', framework: 'Framework record', prepared: 'Prepared update',
+    project: 'Public project record', live: 'Live website update',
 };
 const categories: Array<{ value: Category | 'all'; label: string }> = [
     { value: 'all', label: 'All updates' }, { value: 'feature', label: 'Features' },
@@ -149,7 +176,7 @@ const totalEntries = months.reduce((sum, month) => sum + month.entries.length, 0
 const monthAbbreviations = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const formatDate = (date: string) => `${date.slice(8, 10)} ${monthAbbreviations[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
 const archiveStart = 'October 2025';
-const archiveEnd = 'October 2026';
+const archiveEnd = 'December 2026';
 const pageUrl = 'https://ayamilcoders.com/updates';
 const pageSchema = {
     '@context': 'https://schema.org',
@@ -158,7 +185,8 @@ const pageSchema = {
             '@type': 'CollectionPage',
             '@id': `${pageUrl}#webpage`,
             name: 'Website Updates & Changelog — Ayamil Coders',
-            description: 'A 13-month, evidence-labelled retrospective of Ayamil Coders website improvements, technical fixes, design work and framework history.',
+            description: 'An evidence-labelled October 2025–December 2026 retrospective of Ayamil Coders website improvements, public project milestones, technical fixes, design work and framework history.',
+            dateModified: '2026-12-30',
             url: pageUrl,
             inLanguage: 'en',
             isPartOf: { '@id': 'https://ayamilcoders.com/#website' },
@@ -167,7 +195,7 @@ const pageSchema = {
         },
         {
             '@type': 'ItemList', '@id': `${pageUrl}#months`,
-            name: 'Monthly website development archive',
+            name: 'Monthly development archive',
             numberOfItems: months.length,
             itemListElement: months.map((month, index) => ({
                 '@type': 'ListItem', position: index + 1,
@@ -266,7 +294,7 @@ export default function Updates() {
         <>
             <SEO
                 title="Website Updates & Changelog (2025–2026) | Ayamil Coders"
-                description="Explore Ayamil Coders' 13-month website development archive: features, bug fixes, mobile UX improvements, accessibility and performance work, with transparent evidence labels."
+                description="Explore Ayamil Coders’ October 2025–December 2026 development archive: website releases, public project milestones, accessibility, technical fixes and performance, with clear evidence labels."
                 keywords="Ayamil Coders updates, Ayamil Coders changelog, website development updates 2026, software house release notes, website bug fixes, Laravel React website improvements, web performance updates Pakistan"
                 url={pageUrl}
                 schema={pageSchema}
@@ -282,11 +310,11 @@ export default function Updates() {
                         <h1>Built to improve. <em>Updated with intention.</em></h1>
                         <p className="acu-lead">
                             An organized look at website development, technical fixes, interface refinements,
-                            and the foundations behind the Ayamil Coders digital experience.
+                            public project milestones, and the foundations behind the Ayamil Coders digital experience.
                         </p>
                         <div className="acu-stats" aria-label="Archive overview">
                             <div className="acu-stat"><CalendarDays size={16} aria-hidden="true"/>{archiveStart} — {archiveEnd}</div>
-                            <div className="acu-stat"><Layers3 size={16} aria-hidden="true"/>13 monthly chapters</div>
+                            <div className="acu-stat"><Layers3 size={16} aria-hidden="true"/>{months.length} monthly chapters</div>
                             <div className="acu-stat"><CheckCheck size={16} aria-hidden="true"/>{totalEntries} documented entries</div>
                         </div>
                         <div className="acu-disclosure" role="note">
@@ -294,6 +322,7 @@ export default function Updates() {
                             <p><strong>About this archive:</strong> Repository records show dated GitHub commits.
                                 Framework records describe the underlying Laravel starter-kit evolution—not necessarily releases of this website.
                                 Prepared updates describe reviewed code changes whose live deployment has not been verified.
+                                Public project records identify related projects, not main-site deployments. Live website updates identify verified public changes.
                                 Months without dependable historical records are clearly identified; no fictional release dates have been added.
                             </p>
                         </div>
@@ -346,14 +375,14 @@ export default function Updates() {
                                                     </div>
                                                     <h4>{entry.title}</h4>
                                                     <p>{entry.detail}</p>
-                                                    {entry.commit && <a href={`${REPO}${entry.commit}`} target="_blank" rel="noopener noreferrer" aria-label={`View supporting GitHub commit for ${entry.title}`}>
-                                                        <GitCommitHorizontal size={14} aria-hidden="true"/> View commit <ArrowUpRight size={12} aria-hidden="true"/>
+                                                    {(entry.commit || entry.sourceUrl) && <a href={entry.sourceUrl ?? `${REPO}${entry.commit}`} target={entry.sourceUrl?.startsWith('/') ? undefined : '_blank'} rel={entry.sourceUrl?.startsWith('/') ? undefined : 'noopener noreferrer'} aria-label={`View supporting source for ${entry.title}`}>
+                                                        <GitCommitHorizontal size={14} aria-hidden="true"/> {entry.evidence === 'live' ? 'View live page' : 'View commit'} <ArrowUpRight size={12} aria-hidden="true"/>
                                                     </a>}
                                                 </div>
                                             </article>
                                         )) : (
                                             <div className="acu-empty"><Info size={17} aria-hidden="true"/>
-                                                No independently dated website release record is available for this month.
+                                                No independently dated development record is available for this month.
                                                 This does not mean that no work occurred; it means the available sources do not establish a publishable release log.
                                             </div>
                                         )}
@@ -366,7 +395,7 @@ export default function Updates() {
                             <Link href="/contact" className="acu-btn">Start a conversation <ArrowRight size={16} aria-hidden="true"/></Link>
                         </div>
                         <p className="acu-summary">
-                            The timeline summarizes codebase and prepared development work, not a warranty, uptime SLA, or independently audited deployment register.
+                            The timeline summarizes verified website changes, public project records and prepared development work, not a warranty, uptime SLA, or complete deployment register.
                             For currently available services, visit the <Link href="/services" style={{ color: 'var(--blue-lt)' }}>Services</Link> page.
                         </p>
                     </div>

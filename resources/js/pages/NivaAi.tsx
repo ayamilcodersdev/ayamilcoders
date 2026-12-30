@@ -2,6 +2,8 @@ import { Link } from '@inertiajs/react';
 import { ArrowUpRight, Bot, BookOpen, Globe, Instagram, ShieldCheck } from 'lucide-react';
 import SEO from '@/components/SEO';
 
+// Keep empty until a new main-site portrait is explicitly approved.
+const approvedPortrait: string | null = null;
 const channels = [
     { title: 'Niva AI website', detail: 'Introduction, capabilities and public information.', href: 'https://niva.ayamilcoders.com/', icon: Globe },
     { title: 'Internship profile', detail: 'Niva AI’s public role in the internship portal.', href: 'https://intern.ayamilcoders.com/niva-ai/', icon: BookOpen },
@@ -14,6 +16,10 @@ const faqs = [
     { question: 'Can Niva approve my internship or project?', answer: 'Niva can help explain the available information, but official internship decisions and project commitments remain subject to the relevant Ayamil Coders process and human oversight.' },
     { question: 'Where can I find more about Niva?', answer: 'The dedicated Niva AI website, public internship profile and official Instagram account are linked on this page.' },
     { question: 'Should I share my private information with Niva?', answer: 'Do not share passwords, verification codes, payment credentials or other confidential information. Use the appropriate official company channel for sensitive inquiries.' },
+    { question: 'Does Niva have a visual identity?', answer: 'Yes. Niva is represented by a fictional AI-generated visual persona, not photographs of an actual employee. The visual portrayal helps identify its public brand.' },
+    { question: 'Is information from Niva always current?', answer: 'AI responses may be incomplete or outdated. For current eligibility, fees, services or official decisions, consult the relevant company page or authorized contact channel.' },
+    { question: 'Where do I send an internship application?', answer: 'Apply through the official Ayamil Coders Internship Portal. Niva’s public profile and this information page are not application forms.' },
+    { question: 'Can Niva make a contractual commitment?', answer: 'No. Contracts, quotations, project approvals and recruitment commitments follow the appropriate company process and authorized human review.' },
 ];
 
 const styles = `
@@ -37,6 +43,7 @@ const styles = `
 .niva-action:hover{border-color:var(--blue);text-decoration:none}
 .niva-overview a:focus-visible,.niva-overview summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .niva-identity{min-width:0;padding:clamp(24px,5vw,46px);background:linear-gradient(145deg,rgba(41,121,242,.14),transparent 70%),var(--surf2);border:1px solid var(--brd);border-radius:18px}
+.niva-portrait{margin:0 0 24px;border:1px solid var(--brd);border-radius:14px;overflow:hidden}.niva-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 35%}.niva-portrait figcaption{padding:10px 14px;font-size:12px;color:var(--txt2)}
 .niva-symbol{position:relative;display:grid;place-items:center;aspect-ratio:1/1;max-width:270px;margin:0 auto 24px;border-radius:50%;background:radial-gradient(circle,rgba(41,121,242,.25) 0,transparent 62%);border:1px solid rgba(41,121,242,.32)}
 .niva-symbol::before,.niva-symbol::after{content:"";position:absolute;inset:15%;border:1px solid rgba(41,121,242,.45);border-radius:50%}
 .niva-symbol::after{inset:31%;border-style:dashed;border-color:var(--blue)}
@@ -77,7 +84,7 @@ export default function NivaAi() {
                         </div>
                     </div>
                     <div className="niva-identity">
-                        <div className="niva-symbol" aria-hidden="true"><Bot strokeWidth={1.2} /></div>
+                        {approvedPortrait ? <figure className="niva-portrait"><img src={approvedPortrait} alt="Niva AI, fictional visual identity of Ayamil Coders" width="800" height="1000" decoding="async"/><figcaption>AI-generated brand portrait · Niva AI</figcaption></figure> : <div className="niva-symbol" aria-hidden="true"><Bot strokeWidth={1.2} /></div>}
                         <div className="niva-kicker">Identity at a glance</div>
                         <dl><div><dt>Name</dt><dd>Niva AI</dd></div><div><dt>Organization</dt><dd>Ayamil Coders</dd></div><div><dt>Identity type</dt><dd>AI assistant</dd></div><div><dt>Human oversight</dt><dd>Required for official decisions</dd></div></dl>
                     </div>
@@ -90,7 +97,13 @@ export default function NivaAi() {
                     ['Company information', 'Help visitors understand where to find public information about Ayamil Coders and its services.'],
                     ['Technology communication', 'Support clear explanations of technology topics and relevant public content.'],
                     ['Internship guidance', 'Help explain published internship information and connect visitors with the official program pages.'],
+                    ['Public resource navigation', 'Point visitors to the right official resource for a company introduction, developer profile or program inquiry.'],
+                    ['Responsible assistance', 'Keep AI-assisted explanations separate from formal decisions and avoid relying on AI alone for sensitive or binding matters.'],
                 ].map(([title, detail], i) => <div className="niva-row" key={title}><span className="niva-no">0{i + 1}</span><h3>{title}</h3><p>{detail}</p></div>)}</div>
+            </div></section>
+            <section className="niva-band" aria-labelledby="niva-identity-heading"><div className="niva-wrap niva-grid" style={{alignItems:'start'}}>
+                <div><span className="niva-kicker">The Niva identity</span><h2 id="niva-identity-heading">Technology with a recognizable voice.</h2></div>
+                <div><p>Niva is an artificial intelligence persona associated with Ayamil Coders. A distinct name and visual style make the assistant easier to recognize across its official public pages and published communications.</p><p style={{marginTop:16}}>The persona is illustrative rather than a claim of human identity. Visitors should use the official company website, internship portal and contact channels as the source for current terms and decisions.</p></div>
             </div></section>
             <section className="niva-band niva-boundary" aria-labelledby="niva-boundary"><div className="niva-wrap niva-grid">
                 <div><span className="niva-kicker"><ShieldCheck size={19} aria-hidden="true" /> Responsible AI</span><h2 id="niva-boundary">Clear identity.<br />Clear boundaries.</h2></div>
