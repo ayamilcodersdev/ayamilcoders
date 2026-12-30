@@ -15,6 +15,7 @@
                     @break
                 @case('/niva-ai')
                     <h1>Niva AI – Ayamil Coders AI assistant</h1>
+                    <figure style="max-width:360px;margin:1rem 0"><img src="/images/niva-main-portrait.webp" alt="Niva AI, fictional visual identity of Ayamil Coders" width="1122" height="1402" style="display:block;width:100%;height:auto;border-radius:14px"><figcaption>AI-generated brand portrait · Niva AI</figcaption></figure>
                     <p>Niva is Ayamil Coders' AI assistant, not a human employee. Niva helps explain company information and support relevant information workflows. Official decisions remain subject to the appropriate company process. Niva has an illustrative AI-generated visual identity, not a real employee. Check current terms and official decisions using the company website and relevant portal.</p>
                     <ul>
                         <li><a href="https://niva.ayamilcoders.com/">Official Niva AI website</a></li>

@@ -2,8 +2,7 @@ import { Link } from '@inertiajs/react';
 import { ArrowUpRight, Bot, BookOpen, Globe, Instagram, ShieldCheck } from 'lucide-react';
 import SEO from '@/components/SEO';
 
-// Keep empty until a new main-site portrait is explicitly approved.
-const approvedPortrait: string | null = null;
+const approvedPortrait = '/images/niva-main-portrait.webp';
 const channels = [
     { title: 'Niva AI website', detail: 'Introduction, capabilities and public information.', href: 'https://niva.ayamilcoders.com/', icon: Globe },
     { title: 'Internship profile', detail: 'Niva AI’s public role in the internship portal.', href: 'https://intern.ayamilcoders.com/niva-ai/', icon: BookOpen },
@@ -27,7 +26,7 @@ const styles = `
 .niva-overview *{box-sizing:border-box}
 .niva-wrap{max-width:1160px;width:calc(100% - 40px);margin-inline:auto}
 .niva-band{padding:clamp(56px,8vw,112px) 0;border-top:1px solid var(--brd)}
-.niva-hero{padding:clamp(56px,9vw,130px) 0;background:radial-gradient(ellipse at 87% 8%,rgba(41,121,242,.14),transparent 52%)}
+.niva-hero{padding:clamp(44px,6vw,84px) 0;background:radial-gradient(ellipse at 87% 8%,rgba(41,121,242,.14),transparent 52%)}
 .niva-overview h1,.niva-overview h2{font-family:var(--disp);font-weight:750;letter-spacing:-.045em;line-height:1.1;margin:0;color:var(--txt)}
 .niva-overview h1{font-size:clamp(46px,8vw,100px)}
 .niva-overview h2{font-size:clamp(32px,5vw,57px)}
@@ -42,13 +41,13 @@ const styles = `
 .niva-action.primary{background:#0552df;border-color:#0552df;color:white}
 .niva-action:hover{border-color:var(--blue);text-decoration:none}
 .niva-overview a:focus-visible,.niva-overview summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.niva-identity{min-width:0;padding:clamp(24px,5vw,46px);background:linear-gradient(145deg,rgba(41,121,242,.14),transparent 70%),var(--surf2);border:1px solid var(--brd);border-radius:18px}
+.niva-identity{min-width:0;padding:clamp(18px,2.8vw,30px);background:linear-gradient(145deg,rgba(41,121,242,.14),transparent 70%),var(--surf2);border:1px solid var(--brd);border-radius:18px}
 .niva-portrait{margin:0 0 24px;border:1px solid var(--brd);border-radius:14px;overflow:hidden}.niva-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 35%}.niva-portrait figcaption{padding:10px 14px;font-size:12px;color:var(--txt2)}
 .niva-symbol{position:relative;display:grid;place-items:center;aspect-ratio:1/1;max-width:270px;margin:0 auto 24px;border-radius:50%;background:radial-gradient(circle,rgba(41,121,242,.25) 0,transparent 62%);border:1px solid rgba(41,121,242,.32)}
 .niva-symbol::before,.niva-symbol::after{content:"";position:absolute;inset:15%;border:1px solid rgba(41,121,242,.45);border-radius:50%}
 .niva-symbol::after{inset:31%;border-style:dashed;border-color:var(--blue)}
 .niva-symbol svg{position:relative;z-index:1;color:var(--blue-lt);width:28%;height:28%}
-.niva-identity dl{margin:0}.niva-identity dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--brd);padding:13px 0}
+.niva-identity dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}.niva-identity dl>div{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--brd);padding:10px 0}
 .niva-identity dt{color:var(--txt3);font-size:13px}.niva-identity dd{margin:0;font-size:14px;font-weight:700}
 .niva-section-intro{margin:18px 0 32px;max-width:65ch}
 .niva-rows{margin-top:38px;border-top:1px solid var(--brd)}
@@ -62,7 +61,7 @@ const styles = `
 .niva-faq{border-bottom:1px solid var(--brd);padding:18px 0}
 .niva-faq summary{cursor:pointer;font-size:17px;font-weight:650;color:var(--txt);padding:7px 0}
 .niva-faq p{margin:10px 0 5px;max-width:72ch}
-@media(max-width:800px){.niva-grid{grid-template-columns:1fr}.niva-identity{max-width:520px}.niva-row{grid-template-columns:32px minmax(0,1fr);gap:10px}.niva-row>p{grid-column:2}.niva-wrap{width:calc(100% - 32px)}}
+@media(max-width:800px){.niva-grid{grid-template-columns:1fr}.niva-identity{max-width:520px}.niva-identity dl{column-gap:12px}.niva-row{grid-template-columns:32px minmax(0,1fr);gap:10px}.niva-row>p{grid-column:2}.niva-wrap{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:no-preference){.niva-action,.niva-channel h3{transition:color .2s,border-color .2s,background .2s}}
 @media(prefers-reduced-motion:reduce){.niva-overview *,.niva-overview *::before,.niva-overview *::after{animation:none!important;transition:none!important}}
 `;
@@ -84,7 +83,7 @@ export default function NivaAi() {
                         </div>
                     </div>
                     <div className="niva-identity">
-                        {approvedPortrait ? <figure className="niva-portrait"><img src={approvedPortrait} alt="Niva AI, fictional visual identity of Ayamil Coders" width="800" height="1000" decoding="async"/><figcaption>AI-generated brand portrait · Niva AI</figcaption></figure> : <div className="niva-symbol" aria-hidden="true"><Bot strokeWidth={1.2} /></div>}
+                        {approvedPortrait ? <figure className="niva-portrait"><img src={approvedPortrait} alt="Niva AI, fictional visual identity of Ayamil Coders" width="1122" height="1402" decoding="async" fetchPriority="high"/><figcaption>AI-generated brand portrait · Niva AI</figcaption></figure> : <div className="niva-symbol" aria-hidden="true"><Bot strokeWidth={1.2} /></div>}
                         <div className="niva-kicker">Identity at a glance</div>
                         <dl><div><dt>Name</dt><dd>Niva AI</dd></div><div><dt>Organization</dt><dd>Ayamil Coders</dd></div><div><dt>Identity type</dt><dd>AI assistant</dd></div><div><dt>Human oversight</dt><dd>Required for official decisions</dd></div></dl>
                     </div>
