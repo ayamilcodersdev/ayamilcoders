@@ -42,6 +42,41 @@ class PublicServiceDiscoveryTest extends TestCase
         $this->get('/services/not-a-service')->assertNotFound();
     }
 
+    public function test_buyer_intent_and_engineering_evidence_are_visible_without_javascript(): void
+    {
+        $this->withoutVite();
+        $buyerIntents = [
+            '/services/web-development' => ['How much does website development cost in Pakistan?', 'commissioned project or endorsement'],
+            '/services/ai-development' => ['Can you automate customer support or PDF and document processing?', 'Choose retrieval before retraining'],
+            '/services/blockchain-development' => ['Can you develop and test a Solidity smart contract before mainnet?', 'wallet software'],
+            '/services/cybersecurity' => ['What can an authorized website security review cover?', 'Configuration integrity without exposing values'],
+            '/services/bug-fixing' => ['Can you fix a Laravel or PHP HTTP 500 error?', 'Can you maintain my existing PHP or Laravel website?'],
+        ];
+        foreach (ServiceCatalogue::all() as $path => $service) {
+            $response = $this->get($path)->assertOk();
+            $html = $response->getContent();
+            $this->assertSame(1, preg_match('/<main id="ayamil-resource-fallback"[^>]*>(.*?)<\/main>/s', $html, $matches));
+            $main = html_entity_decode($matches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            foreach ($buyerIntents[$path] as $text) {
+                $this->assertStringContainsString($text, $main, $path);
+            }
+            foreach ($service['questions'] as [$question, $answer]) {
+                $this->assertStringContainsString($question, $main, $path);
+                $this->assertStringContainsString($answer, $main, $path);
+            }
+            if (isset($service['evidence'])) {
+                $this->assertStringContainsString($service['evidence']['heading'], $main, $path);
+                foreach ($service['evidence']['paragraphs'] as $paragraph) {
+                    $this->assertStringContainsString($paragraph, $main, $path);
+                }
+                foreach ($service['evidence']['links'] as [$label, $href]) {
+                    $this->assertStringContainsString('<a href="'.$href.'">'.$label.'</a>', $main, $path);
+                }
+                $response->assertInertia(fn (Assert $page) => $page->component('ServiceDetail')->where('service.evidence', $service['evidence'])->etc());
+            }
+        }
+    }
+
     public function test_private_routes_are_not_listed_in_sitemap(): void
     {
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('/login')->assertDontSee('/dashboard');

@@ -17,6 +17,14 @@
                     @endforeach
                     <h2>Example engagement deliverables</h2>
                     <ul>@foreach($serviceDetail['deliverables'] as $deliverable)<li>{{ $deliverable }}</li>@endforeach</ul>
+                    @if(isset($serviceDetail['evidence']))
+                        <section aria-labelledby="engineering-evidence-heading">
+                            <p>{{ $serviceDetail['evidence']['label'] }}</p>
+                            <h2 id="engineering-evidence-heading">{{ $serviceDetail['evidence']['heading'] }}</h2>
+                            @foreach($serviceDetail['evidence']['paragraphs'] as $paragraph)<p>{{ $paragraph }}</p>@endforeach
+                            <ul>@foreach($serviceDetail['evidence']['links'] as [$label, $href])<li><a href="{{ $href }}">{{ $label }}</a></li>@endforeach</ul>
+                        </section>
+                    @endif
                     <h2>Questions to ask before starting</h2>
                     @foreach($serviceDetail['questions'] as [$question, $answer])
                         <h3>{{ $question }}</h3><p>{{ $answer }}</p>

@@ -608,7 +608,7 @@ export default function PrivacyPolicy() {
                                     <li><strong>Billing and invoicing</strong> — to process payments and issue receipts for completed work</li>
                                     <li><strong>Hiring</strong> — to evaluate job applications and communicate with candidates</li>
                                     <li><strong>Legal compliance</strong> — to meet obligations under Pakistani law and international contractual requirements</li>
-                                    <li><strong>Website improvement</strong> — to identify and fix technical issues using anonymised log data</li>
+                                    <li><strong>Website improvement</strong> — to identify and fix technical issues using anonymised log data and to count received inquiries by their optional, self-reported referral source. These aggregate counts do not contain contact details and require no tracking cookies.</li>
                                 </ul>
                                 <p>We will never use your data for unsolicited marketing without your explicit consent, and we will not combine your data with third-party data sets for profiling purposes.</p>
                             </div>

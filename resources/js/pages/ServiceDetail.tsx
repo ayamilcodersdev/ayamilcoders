@@ -2,7 +2,8 @@ import { Link } from '@inertiajs/react';
 import SEO from '@/components/SEO';
 import ServiceLinks from '@/components/ServiceLinks';
 
-type ServiceData = {title:string; label:string; description:string; heading:string; intro:string; capabilities:[string,string][]; deliverables:string[]; questions:[string,string][]};
+type ServiceEvidence = {label:string; heading:string; paragraphs:string[]; links:[string,string][]};
+type ServiceData = {title:string; label:string; description:string; heading:string; intro:string; capabilities:[string,string][]; deliverables:string[]; questions:[string,string][]; evidence?:ServiceEvidence};
 
 export default function ServiceDetail({service}: {service:ServiceData}) {
     return <>
@@ -17,6 +18,11 @@ export default function ServiceDetail({service}: {service:ServiceData}) {
           .engineering-detail section{margin-top:clamp(36px,7vw,76px)}
           .engineering-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
           .engineering-card{border:1px solid var(--brd);padding:clamp(18px,3vw,28px);border-radius:16px;background:var(--card-bg)}
+          .engineering-evidence{border:1px solid var(--brd);border-inline-start:3px solid var(--blue);padding:clamp(18px,4vw,42px);border-radius:16px;background:var(--card-bg)}
+          .engineering-evidence .section-lbl{display:block;margin-bottom:12px}
+          .engineering-evidence p{max-width:78ch;margin:0 0 14px}
+          .engineering-evidence ul{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+          .engineering-evidence a{overflow-wrap:anywhere}
           .engineering-detail details{border-bottom:1px solid var(--brd);padding:14px 0}
           .engineering-detail summary{font-weight:700;color:var(--txt);cursor:pointer;line-height:1.5;padding:6px}
           .engineering-detail details p{margin:8px 6px}
@@ -41,6 +47,14 @@ export default function ServiceDetail({service}: {service:ServiceData}) {
                 <ul style={{paddingLeft:'1.5rem',listStyle:'disc'}}>{service.deliverables.map(item=><li key={item}>{item}</li>)}</ul>
                 <p>Final scope, timelines, access requirements and commercial terms are agreed before work begins.</p>
             </section>
+            {service.evidence && <section className="engineering-evidence" aria-labelledby="engineering-evidence-heading">
+                <span className="section-lbl">{service.evidence.label}</span>
+                <h2 id="engineering-evidence-heading">{service.evidence.heading}</h2>
+                {service.evidence.paragraphs.map(paragraph=><p key={paragraph}>{paragraph}</p>)}
+                <ul>{service.evidence.links.map(([label,href])=><li key={href}>{href.startsWith('/')
+                    ? <Link className="engineering-inline" href={href}>{label}</Link>
+                    : <a className="engineering-inline" href={href}>{label}</a>}</li>)}</ul>
+            </section>}
             <section aria-labelledby="questions-heading">
                 <h2 id="questions-heading">Questions to ask before starting</h2>
                 {service.questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}

@@ -462,13 +462,20 @@ export default function Contact() {
                                     <div className="char-count"><span>{charCount}</span> / 1000</div>
                                 </div>
                                 <div className="fg">
-                                    <label className="fl" htmlFor="contact-source">How Did You Find Us?</label>
+                                    <label className="fl" htmlFor="contact-source">How Did You Find Us? (Optional)</label>
                                     <select className="ff" id="contact-source" name="source" value={formData.source} onChange={handleChange}>
-                                        <option value="" disabled>Optional</option>
-                                        <option>Fiverr</option>
+                                        <option value="">Optional — prefer not to say</option>
                                         <option>Google Search</option>
+                                        <option>Google AI Overview / AI Mode</option>
+                                        <option>ChatGPT</option>
+                                        <option>Other AI assistant</option>
+                                        <option>Bing / Other Search Engine</option>
+                                        <option>GitHub</option>
                                         <option>LinkedIn</option>
                                         <option>Facebook</option>
+                                        <option>Instagram</option>
+                                        <option>WhatsApp</option>
+                                        <option>Fiverr</option>
                                         <option>Referral from a Client</option>
                                         <option>Other</option>
                                     </select>
