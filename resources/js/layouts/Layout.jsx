@@ -13,7 +13,7 @@ export default function Layout({ children, title }) {
                             <Link href="/">Home</Link>
                             <Link href="/services">Services</Link>
                             <Link href="/about">About</Link>
-                            <Link href="/careers">Careers</Link>
+                            <Link href="/careers">Internship</Link>
                             <Link href="/contact">Contact</Link>
                         </div>
                     </div>

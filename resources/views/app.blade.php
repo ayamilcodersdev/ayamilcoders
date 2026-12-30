@@ -73,8 +73,9 @@
     @inertiaHead
 </head>
 
-    <body class="{{ request()->routeIs('home', 'about', 'services', 'contact', 'careers', 'privacy-policy', 'terms', 'refund-policy', 'cookie-policy', 'disclaimer', 'ceo', 'founder', 'sadiqabad-it-company', 'solutions', 'benefits', 'updates', 'best-software-house-pakistan', 'company-registration') ? 'antialiased' : 'font-sans antialiased' }}">
+    <body class="{{ request()->routeIs('home', 'about', 'services', 'contact', 'careers', 'niva-ai', 'github', 'ayamil-defense', 'privacy-policy', 'terms', 'refund-policy', 'cookie-policy', 'disclaimer', 'ceo', 'founder', 'sadiqabad-it-company', 'solutions', 'benefits', 'updates', 'best-software-house-pakistan', 'company-registration') ? 'antialiased' : 'font-sans antialiased' }}">
     <x-inertia::app />
+    @include('partials.public-resource-fallback')
 
     {{-- ═══════════ HOMEPAGE SKELETON ═══════════
          Only for '/', shown the instant the raw HTML paints — before the

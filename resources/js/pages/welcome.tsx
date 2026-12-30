@@ -918,11 +918,17 @@ export default function Welcome() {
                                 <li className="ck-i">10+ years of combined technical expertise<span className="ck-icon">✓</span></li>
                                 <li className="ck-i">Enterprise-grade code quality &amp; security standards<span className="ck-icon">✓</span></li>
                                 <li className="ck-i">Blockchain innovation — from Solidity to DeFi &amp; NFT<span className="ck-icon">✓</span></li>
-                                <li className="ck-i">Active hiring — passionate IT professionals welcome<span className="ck-icon">✓</span></li>
-                                <li className="ck-i">IT Institute offering HTML, CSS, JS &amp; Web3 courses<span className="ck-icon">✓</span></li>
+                                <li className="ck-i">Remote unpaid internship program for eligible learners<span className="ck-icon">✓</span></li>
+                                <li className="ck-i">Independent learning tracks in web development, design, AI and blockchain<span className="ck-icon">✓</span></li>
                             </ul>
                             <div style={{ textAlign: 'right' }}>
                                 <a href="#contact" className="btn-p">Work With Us <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                                <div style={{display:'flex',flexWrap:'wrap',justifyContent:'flex-end',gap:12,marginTop:16,fontSize:13}}>
+                                    <a href="/careers" style={{color:'var(--blue-lt)'}}>Internship Program</a>
+                                    <a href="/niva-ai" style={{color:'var(--blue-lt)'}}>Niva AI</a>
+                                    <a href="/github" style={{color:'var(--blue-lt)'}}>GitHub</a>
+                                    <a href="/ayamil-defense" style={{color:'var(--blue-lt)'}}>Ayamil Defense</a>
+                                </div>
                             </div>
                         </div>
                     </div>

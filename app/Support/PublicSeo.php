@@ -19,7 +19,10 @@ final class PublicSeo
             '/top-it-company-sadiqabad' => ['title' => 'IT Company in Sadiqabad, Punjab | Ayamil Coders', 'description' => 'Ayamil Coders is based in Sadiqabad, Rahim Yar Khan, Punjab. Explore custom web development, AI integration, blockchain and debugging services.', 'label' => 'IT Company in Sadiqabad'],
             '/best-software-house-pakistan' => ['title' => 'Software House in Pakistan | Ayamil Coders', 'description' => 'Explore Ayamil Coders, a Pakistan-based software company offering custom web applications, blockchain development, AI integrations, and bug fixes.', 'label' => 'Software House in Pakistan'],
             '/benefits' => ['title' => 'Why Work With Ayamil Coders | Client Benefits', 'description' => 'Understand the working approach, support, communication and technical services offered by Ayamil Coders for custom software projects.', 'label' => 'Client Benefits'],
-            '/careers' => ['title' => 'Careers & Opportunities | Ayamil Coders', 'description' => 'Explore career opportunities and information about working with Ayamil Coders, a software development company based in Sadiqabad, Pakistan.', 'label' => 'Careers'],
+            '/careers' => ['title' => 'Ayamil Coders Internship Program | Free Remote Internship in Pakistan', 'description' => 'Official Ayamil Coders unpaid remote internship program in Sadiqabad, Pakistan. No application, training or certificate fee. Read eligibility, learning tracks and apply through the internship portal.', 'label' => 'Internship Program'],
+            '/niva-ai' => ['title' => 'Niva AI | Official AI Assistant of Ayamil Coders', 'description' => 'Discover Niva AI, the AI assistant of Ayamil Coders. Find the official Niva website, internship portal resources and public profile links.', 'label' => 'Niva AI'],
+            '/github' => ['title' => 'Ayamil Coders GitHub | Public Repositories & Website Portfolio', 'description' => 'Explore the official ayamilcodersdev GitHub profile, public source repositories, and independent live GitHub Pages concepts across schools, sports, pharmacy and real estate.', 'label' => 'GitHub Portfolio'],
+            '/ayamil-defense' => ['title' => 'Ayamil Defense | Defensive Software Engineering & GitHub Tools', 'description' => 'Ayamil Defense is an Ayamil Coders initiative for authorized local offline defensive software audits, dependency policy, inventory and backup integrity; explore public repositories and FAQs.', 'label' => 'Ayamil Defense'],
             '/contact' => ['title' => 'Contact Ayamil Coders | Software Project Inquiries', 'description' => 'Contact Ayamil Coders to discuss custom websites, Laravel and React development, blockchain projects, AI integration or bug fixing.', 'label' => 'Contact'],
             '/ceo' => ['title' => 'The Hidden Partner | CEO of Ayamil Coders', 'description' => 'Meet the Hidden Partner, Chief Executive Officer of Ayamil Coders. She suggested the Ayamil name; the company launched on her birthday, July 21, 2023.', 'label' => 'CEO — The Hidden Partner'],
             '/founder' => ['title' => 'Muhammad Muzamil | Founder of Ayamil Coders', 'description' => 'Learn about Muhammad Muzamil, founder and software developer behind Ayamil Coders, based in Sadiqabad, Punjab, Pakistan.', 'label' => 'Founder'],
@@ -39,12 +42,13 @@ final class PublicSeo
         if ($path === '//') $path = '/';
         $page = self::pages()[$path] ?? null;
         if ($page === null) return null;
-        return [
+        $seo = [
             ...$page,
             'canonical' => self::ORIGIN.($path === '/' ? '/' : $path),
             'path' => $path,
             'robots' => 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1',
         ];
+        return [...$seo, 'graph' => self::pageGraph($seo)];
     }
 
     /** Is the request an authenticated or utility page, rather than a public document? */
@@ -74,8 +78,14 @@ final class PublicSeo
                     'availableLanguage' => ['English', 'Urdu'],
                     'email' => 'info@ayamilcoders.com',
                     'telephone' => '+92-312-759-2672',
-                    'sameAs' => ['https://www.facebook.com/ayamilcoders', 'https://www.linkedin.com/company/ayamilcoders', 'https://www.instagram.com/ayamilcoders'],
+                    'sameAs' => ['https://www.facebook.com/ayamilcoders', 'https://www.linkedin.com/company/ayamilcoders', 'https://www.instagram.com/ayamilcoders', 'https://github.com/ayamilcodersdev'],
                     'knowsAbout' => ['Web Development','Laravel','React','Bug Fixing','Blockchain Development','Smart Contracts','AI Integrations'],
+                    'subjectOf' => [
+                        ['@id' => self::ORIGIN.'/careers#webpage'],
+                        ['@id' => self::ORIGIN.'/niva-ai#webpage'],
+                        ['@id' => self::ORIGIN.'/github#webpage'],
+                        ['@id' => self::ORIGIN.'/ayamil-defense#webpage'],
+                    ],
                     'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'Software Development Services', 'itemListElement' => [
                         ['@type' => 'OfferCatalog', 'name' => 'Custom Web Development', 'url' => self::ORIGIN.'/services'],
                         ['@type' => 'OfferCatalog', 'name' => 'Bug Fixing & Maintenance', 'url' => self::ORIGIN.'/services'],
@@ -95,12 +105,44 @@ final class PublicSeo
         if ($seo['path'] !== '/') {
             $items[] = ['@type' => 'ListItem', 'position' => 2, 'name' => $seo['label'], 'item' => $seo['canonical']];
         }
-        return [
-            '@context' => 'https://schema.org',
-            '@graph' => [
-                ['@type' => 'WebPage', '@id' => $seo['canonical'].'#webpage', 'url' => $seo['canonical'], 'name' => $seo['title'], 'description' => $seo['description'], 'inLanguage' => 'en', 'isPartOf' => ['@id' => self::ORIGIN.'/#website'], 'about' => ['@id' => self::ORIGIN.'/#organization']],
-                ['@type' => 'BreadcrumbList', '@id' => $seo['canonical'].'#breadcrumb', 'itemListElement' => $items],
+        $page = ['@type' => 'WebPage', '@id' => $seo['canonical'].'#webpage', 'url' => $seo['canonical'], 'name' => $seo['title'], 'description' => $seo['description'], 'inLanguage' => 'en', 'isPartOf' => ['@id' => self::ORIGIN.'/#website'], 'about' => ['@id' => self::ORIGIN.'/#organization']];
+        $entity = match ($seo['path']) {
+            '/careers' => [
+                '@type' => 'EducationalOccupationalProgram', '@id' => self::ORIGIN.'/careers#program',
+                'name' => 'Ayamil Coders Internship Program', 'url' => 'https://intern.ayamilcoders.com/',
+                'description' => 'Unpaid remote learning program, typically one to three months. No fees for application, registration, training or certificate. Independent learner projects only.',
+                'provider' => ['@id' => self::ORIGIN.'/#organization'],
+                'educationalProgramMode' => 'online',
             ],
-        ];
+            '/niva-ai' => [
+                '@type' => 'SoftwareApplication', '@id' => self::ORIGIN.'/niva-ai#assistant',
+                'name' => 'Niva AI', 'url' => 'https://niva.ayamilcoders.com/',
+                'description' => 'The AI assistant of Ayamil Coders.', 'applicationCategory' => 'BusinessApplication',
+                'publisher' => ['@id' => self::ORIGIN.'/#organization'],
+                'sameAs' => ['https://www.instagram.com/ayamilniva'],
+            ],
+            '/github' => [
+                '@type' => 'CollectionPage', '@id' => self::ORIGIN.'/github#portfolio',
+                'name' => 'Ayamil Coders public website portfolio', 'url' => 'https://ayamilcodersdev.github.io/website_portfolio/',
+                'description' => 'Independent website concepts and source repositories; not commissioned client or official institution websites.',
+                'publisher' => ['@id' => self::ORIGIN.'/#organization'],
+                'relatedLink' => 'https://github.com/ayamilcodersdev',
+            ],
+            '/ayamil-defense' => [
+                '@type' => 'Project', '@id' => self::ORIGIN.'/ayamil-defense#initiative',
+                'name' => 'Ayamil Defense', 'url' => 'https://github.com/ayamil-defense',
+                'description' => 'Ayamil Coders defensive software engineering initiative. Public repositories for authorized local evidence review.',
+                'parentOrganization' => ['@id' => self::ORIGIN.'/#organization'],
+            ],
+            default => null,
+        };
+        if ($entity !== null) {
+            $page['mainEntity'] = ['@id' => $entity['@id']];
+        }
+        $graph = [$page, ['@type' => 'BreadcrumbList', '@id' => $seo['canonical'].'#breadcrumb', 'itemListElement' => $items]];
+        if ($entity !== null) {
+            $graph[] = $entity;
+        }
+        return ['@context' => 'https://schema.org', '@graph' => $graph];
     }
 }

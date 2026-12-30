@@ -791,7 +791,7 @@ export default function About() {
                     </p>
                     <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
                         <Link href="/contact" className="btn-p" style={{ padding: '14px 32px', fontSize: '15px' }}>Discuss Your Project →</Link>
-                        <Link href="/careers" className="btn-g" style={{ padding: '14px 32px', fontSize: '15px' }}>Explore Opportunities</Link>
+                        <Link href="/careers" className="btn-g" style={{ padding: '14px 32px', fontSize: '15px' }}>Explore the Internship Program</Link>
                     </div>
                 </div>
             </section>

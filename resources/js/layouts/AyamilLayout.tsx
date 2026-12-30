@@ -55,8 +55,9 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
     // Inserting arbitrary nodes into #app before hydration breaks SSR.
     useEffect(() => {
         const skeleton = document.getElementById('wskel');
-        if (!skeleton) return;
-        const frame = requestAnimationFrame(() => skeleton.remove());
+        const resourceFallback = document.getElementById('ayamil-resource-fallback');
+        if (!skeleton && !resourceFallback) return;
+        const frame = requestAnimationFrame(() => { skeleton?.remove(); resourceFallback?.remove(); });
         return () => cancelAnimationFrame(frame);
     }, []);
 
@@ -73,7 +74,10 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
         if (currentPath === '/services') return 'Services';
         if (currentPath === '/about') return 'About';
         if (currentPath === '/company-registration') return 'Company Registration';
-        if (currentPath === '/careers') return 'Careers';
+        if (currentPath === '/careers') return 'Internship';
+        if (currentPath === '/niva-ai') return 'Niva AI';
+        if (currentPath === '/github') return 'GitHub';
+        if (currentPath === '/ayamil-defense') return 'Ayamil Defense';
         if (currentPath === '/updates') return 'Updates & Changelog';
         if (currentPath === '/contact') return 'Contact';
         if (currentPath.startsWith('/privacy')) return 'Privacy Policy';
@@ -493,7 +497,7 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                     <Link href="/" aria-label="Home" title="Home" className={`nav-a${isActive('/') ? ' act' : ''}`}><House className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Home</span><span className="nav-dot"></span></Link>
                     <Link href="/services" prefetch="hover" aria-label="Expertise" title="Expertise" className={`nav-a${isActive('/services') ? ' act' : ''}`}><Code2 className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Expertise</span><span className="nav-dot"></span></Link>
                     <Link href="/about" prefetch="hover" aria-label="Our Story" title="Our Story" className={`nav-a${isActive('/about') ? ' act' : ''}`}><UsersRound className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Our Story</span><span className="nav-dot"></span></Link>
-                    <Link href="/careers" prefetch="hover" aria-label="Careers" title="Careers" className={`nav-a${isActive('/careers') ? ' act' : ''}`}><BriefcaseBusiness className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Careers</span><span className="nav-dot"></span></Link>
+                    <Link href="/careers" prefetch="hover" aria-label="Internship" title="Internship" className={`nav-a${isActive('/careers') ? ' act' : ''}`}><BriefcaseBusiness className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Internship</span><span className="nav-dot"></span></Link>
                     <Link href="/privacy-policy" prefetch="hover" aria-label="Privacy" title="Privacy" className={`nav-a${isActive('/privacy-policy') ? ' act' : ''}`}><ShieldCheck className="nav-ico" size={20} aria-hidden="true"/><span className="nav-lbl">Privacy</span><span className="nav-dot"></span></Link>
                 </div>
                 <div style={{ marginTop: '8px', width: '100%' }}>
@@ -591,7 +595,10 @@ export default function AyamilLayout({ children }: { children: React.ReactNode }
                                 <li><Link href="/company-registration">Company Registration</Link></li>
                                 <li><Link href="/top-it-company-sadiqabad">IT Company in Sadiqabad</Link></li>
                                 <li><Link href="/best-software-house-pakistan">Software House in Pakistan</Link></li>
-                                <li><Link href="/careers">Careers</Link></li>
+                                <li><Link href="/careers">Internship Program</Link></li>
+                                <li><Link href="/niva-ai">Niva AI</Link></li>
+                                <li><Link href="/github">Ayamil Coders on GitHub</Link></li>
+                                <li><Link href="/ayamil-defense">Ayamil Defense</Link></li>
                                 <li><Link href="/updates">Updates &amp; Changelog</Link></li>
                             </ul>
                         </div>

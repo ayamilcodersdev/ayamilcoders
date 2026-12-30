@@ -49,10 +49,18 @@ Route::get('/contact', function () {
     return Inertia::render('Contact');
 })->name('contact');
 
-// Careers page
+// Official internship information; applications are handled by the separate portal.
 Route::get('/careers', function () {
     return Inertia::render('Careers');
 })->name('careers');
+
+// Keep the historic Careers URL canonical and provide an intuitive alias.
+Route::redirect('/internship', '/careers', 301);
+
+// Official public profiles and resources.
+Route::get('/niva-ai', fn () => Inertia::render('NivaAi'))->name('niva-ai');
+Route::get('/github', fn () => Inertia::render('Github'))->name('github');
+Route::get('/ayamil-defense', fn () => Inertia::render('AyamilDefense'))->name('ayamil-defense');
 
 // ===== LEGAL PAGES =====
 

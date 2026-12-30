@@ -8,6 +8,7 @@ interface PublicSeoData {
     robots: string;
     path: string;
     label: string;
+    graph?: object;
 }
 interface SEOProps {
     title?: string;
@@ -55,7 +56,7 @@ export default function SEO({
                 script.setAttribute('type', 'application/ld+json');
                 document.head.appendChild(script);
             }
-            script.textContent = JSON.stringify({
+            script.textContent = JSON.stringify(publicSeo.graph ?? {
                 '@context': 'https://schema.org',
                 '@graph': [
                     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: pageTitle,
@@ -68,7 +69,7 @@ export default function SEO({
         }
         // V28: Server Blade uses <x-inertia::head> SSR fallback. Inertia
         // owns/adopts the matching data-inertia keys without DOM removals.
-    }, [publicSeo?.path, publicSeo?.label, canonical, pageTitle, pageDescription]);
+    }, [publicSeo?.path, publicSeo?.label, publicSeo?.graph, canonical, pageTitle, pageDescription]);
 
     return (
         <Head>

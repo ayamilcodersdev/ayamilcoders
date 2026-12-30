@@ -579,11 +579,11 @@ export default function PrivacyPolicy() {
                                 <p>We collect personal data only when you actively provide it to us — through our contact form, email, WhatsApp, or Fiverr. We do not use invisible tracking pixels or third-party ad targeting.</p>
                                 <p><strong>Information you provide directly:</strong></p>
                                 <ul>
-                                    <li>Name, email address, and phone number submitted via our contact or careers forms</li>
+                                    <li>Name, email address, and phone number submitted via our contact form or previously submitted via the former careers form</li>
                                     <li>Project details, briefs, and files shared during client engagements</li>
                                     <li>Payment details processed through third-party payment platforms (we do not store card details)</li>
                                     <li>Communications via email, WhatsApp, or Fiverr messaging</li>
-                                    <li>Job applications including CV, portfolio links, and work samples</li>
+                                    <li>Previously submitted job applications including CVs, portfolio links, and work samples</li>
                                 </ul>
                                 <p><strong>Information collected automatically:</strong></p>
                                 <ul>
