@@ -129,6 +129,9 @@ const STATS_DESKTOP = [
 ───────────────────────────────────────────── */
 export default function Welcome() {
     const [currentTab, setCurrentTab] = useState(0);
+    // Mount secondary mobile screens on first visit and keep them mounted afterward.
+    // This avoids rendering three offscreen forms/sections during the first paint.
+    const [visitedTabs, setVisitedTabs] = useState<Set<number>>(() => new Set([0]));
     const [openSvc, setOpenSvc] = useState<Set<string>>(new Set());
     const currentTabRef = useRef(0);
     const openSvcRef    = useRef<Set<string>>(new Set());
@@ -289,6 +292,7 @@ export default function Welcome() {
             });
             if (idx === 2) setTimeout(triggerMobBars, 450);
             curTab = idx;
+            setVisitedTabs(previous => previous.has(idx) ? previous : new Set([...previous, idx]));
             setCurrentTab(idx);
         };
 
@@ -367,43 +371,9 @@ export default function Welcome() {
 
         /* Layout owns scroll-to-top for every mobile screen and inner page. */
 
-        /* observers */
-        const revealObs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const delay = entry.target.getAttribute('data-d') ? parseFloat(entry.target.getAttribute('data-d')!) * 0.03 : 0;
-                    (entry.target as HTMLElement).style.transitionDelay = delay + 's';
-                    entry.target.classList.add('in');
-                    revealObs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.05, rootMargin: '0px 0px 60px 0px' });
-        document.querySelectorAll('[data-a]').forEach(el => revealObs.observe(el));
-
-        const counterObs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-                const el = entry.target as HTMLElement;
-                const target = parseInt(el.dataset.t || '0', 10);
-                const dur = 1800, start = performance.now();
-                (function tick(now: number) {
-                    const p = Math.min((now - start) / dur, 1);
-                    const ease = 1 - Math.pow(1 - p, 3);
-                    el.textContent = Math.floor(ease * target) + (p < 1 ? '' : '+');
-                    if (p < 1) requestAnimationFrame(tick);
-                    else el.textContent = target + '+';
-                })(performance.now());
-                counterObs.unobserve(el);
-            });
-        }, { threshold: 0.5 });
-        document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
-
-        const barObs = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) { const el = entry.target as HTMLElement; el.style.width = el.dataset.w || '0%'; barObs.unobserve(el); }
-            });
-        }, { threshold: 0.4 });
-        document.querySelectorAll('.bf').forEach(el => barObs.observe(el));
+        // Shared AyamilLayout owns reveal, counter and bar observers.
+        // Mobile secondary content has no reveal/counter hooks, and its
+        // progress bars are activated by triggerMobBars on the About tab.
 
         /* NOTE: scr-0..3 already get their correct initial classes
            ("asc s-act" / "asc s-hide-r") directly from JSX on first render,
@@ -421,7 +391,6 @@ export default function Welcome() {
         (window as any).showProgress  = showProgress;
 
         return () => {
-            revealObs.disconnect(); counterObs.disconnect(); barObs.disconnect();
             if (ms) { ms.removeEventListener('touchstart', onTouchStart); ms.removeEventListener('touchend', onTouchEnd); }
             // Inertia keeps the outer layout mounted. A homepage route exit
             // must not leave callbacks pointing at DOM panels that no longer
@@ -565,6 +534,8 @@ export default function Welcome() {
 
                     {/* ── SCREEN 1: SERVICES ── */}
                     <div className="asc s-hide-r" id="scr-1" aria-hidden={currentTab !== 1} inert={currentTab !== 1}>
+                        {visitedTabs.has(1) && <>
+
 
 
                         <div style={{ padding: '16px 16px 0' }}>
@@ -625,10 +596,14 @@ export default function Welcome() {
                                 ))}
                             </div>
                         </div>
+                    {/** Retain initialized form state when changing tabs. */}
+                    </>}
                     </div>
 
                     {/* ── SCREEN 2: ABOUT ── */}
                     <div className="asc s-hide-r" id="scr-2" aria-hidden={currentTab !== 2} inert={currentTab !== 2}>
+                        {visitedTabs.has(2) && <>
+
 
 
                         <div style={{ margin: '16px', background: 'var(--bg2)', border: '1px solid var(--brd)', borderRadius: 'var(--r-xl)', padding: '20px', position: 'relative', overflow: 'hidden' }}>
@@ -691,10 +666,14 @@ export default function Welcome() {
                                 </div>
                             ))}
                         </div>
+                    {/** Retain initialized form state when changing tabs. */}
+                    </>}
                     </div>
 
                     {/* ── SCREEN 3: CONTACT ── */}
                     <div className="asc s-hide-r" id="scr-3" aria-hidden={currentTab !== 3} inert={currentTab !== 3}>
+                        {visitedTabs.has(3) && <>
+
 
 
                         <div style={{ padding: '16px 16px 0' }}>
@@ -768,6 +747,8 @@ export default function Welcome() {
                                 {inquiryFeedback.mob.message && <p className={`inquiry-feedback${inquiryFeedback.mob.error ? ' inquiry-feedback--error' : ''}`} role={inquiryFeedback.mob.error ? 'alert' : 'status'} aria-live="polite">{inquiryFeedback.mob.message}</p>}
                             </form>
                         </div>
+                    {/** Retain initialized form state when changing tabs. */}
+                    </>}
                     </div>
 
                 </div>,

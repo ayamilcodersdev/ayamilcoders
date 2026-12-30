@@ -50,6 +50,11 @@
         <link rel="preload" as="image" imagesrcset="{{ \App\Support\FounderProfile::SMALL_PORTRAIT }} 480w, {{ \App\Support\FounderProfile::PORTRAIT }} 960w" imagesizes="(max-width: 560px) calc(100vw - 48px), (max-width: 800px) 520px, 500px">
     @endif
 
+    @if(($seoBootstrap['path'] ?? null) === '/niva-ai')
+        <link rel="preload" as="image" media="(max-width: 639px)" imagesrcset="/images/niva-main-portrait-640.webp 640w, /images/niva-main-portrait.webp 1122w" imagesizes="calc(100vw - 90px)" fetchpriority="high">
+        <link rel="preload" as="image" media="(min-width: 640px)" href="/images/niva-main-portrait.webp" fetchpriority="high">
+    @endif
+
     {{-- Inertia's page resolver awaits the route module before mounting.
          Hint the current public module up front; never eager-load the whole catalogue. --}}
     @if($seoBootstrap && isset($page['component']) && !\Illuminate\Support\Facades\Vite::isRunningHot())

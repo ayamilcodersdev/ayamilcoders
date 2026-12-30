@@ -1,7 +1,5 @@
 import { createInertiaApp } from '@inertiajs/react';
 import { lazy, Suspense } from 'react';
-import { Toaster } from '@/components/ui/sonner';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AyamilLayout from '@/layouts/AyamilLayout';
 
@@ -113,10 +111,7 @@ if (!bootstrapWindow || !bootstrapWindow.__ayamilInertiaBootPromise) {
     withApp(app) {
         return (
             <Suspense fallback={null}>
-                <TooltipProvider delayDuration={0}>
-                    {app}
-                    <Toaster />
-                </TooltipProvider>
+                {app}
             </Suspense>
         );
     },

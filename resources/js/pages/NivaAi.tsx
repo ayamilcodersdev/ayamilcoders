@@ -16,7 +16,10 @@ function EditorialPortrait({ src, alt, index, label, variant }: { src: string; a
                 <span className="niva-frame-plate" aria-hidden="true" />
                 <span className="niva-frame-grid" aria-hidden="true" />
                 <div className="niva-frame-window">
-                    <img src={src} alt={alt} width="1122" height="1402" decoding="async" loading={variant === 'hero' ? 'eager' : 'lazy'} fetchPriority={variant === 'hero' ? 'high' : 'auto'} />
+                    <picture>
+                        <source media="(max-width: 639px)" srcSet={`${src.replace('.webp', '-640.webp')} 640w, ${src} 1122w`} sizes="calc(100vw - 90px)" />
+                        <img src={src} alt={alt} width="1122" height="1402" decoding="async" loading={variant === 'hero' ? 'eager' : 'lazy'} fetchPriority={variant === 'hero' ? 'high' : 'low'} />
+                    </picture>
                 </div>
                 <span className="niva-bracket niva-bracket--top" aria-hidden="true" />
                 <span className="niva-bracket niva-bracket--bottom" aria-hidden="true" />
@@ -81,6 +84,7 @@ const styles = `
 .niva-frame-plate{position:absolute;z-index:-2;inset:0 0 12px 38%;background:linear-gradient(145deg,#1264f1 0%,#12326b 50%,#0a1b36 100%);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,0 100%)}
 .niva-frame-grid{position:absolute;z-index:-1;inset:12px 12px 0 0;border:1px solid color-mix(in srgb,var(--blue) 44%,var(--brd));background:repeating-linear-gradient(0deg,transparent 0,transparent 30px,rgba(70,137,241,.09) 31px),repeating-linear-gradient(90deg,transparent 0,transparent 30px,rgba(70,137,241,.09) 31px);clip-path:polygon(0 0,100% 0,100% 100%,24px 100%,0 calc(100% - 24px))}
 .niva-frame-window{position:relative;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(142,179,238,.56);box-shadow:0 20px 55px rgba(0,0,0,.36)}
+.niva-frame-window picture{display:block;width:100%;height:100%}
 .niva-frame-window img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease-out}
 .niva-frame-window:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .niva-bracket{position:absolute;width:44px;height:44px;pointer-events:none;z-index:2;border-color:#90b8ff;border-style:solid}
