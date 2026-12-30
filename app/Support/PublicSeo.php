@@ -118,7 +118,7 @@ final class PublicSeo
                 '@type' => 'SoftwareApplication', '@id' => self::ORIGIN.'/niva-ai#assistant',
                 'name' => 'Niva AI', 'url' => 'https://niva.ayamilcoders.com/',
                 'description' => 'The AI assistant of Ayamil Coders.', 'applicationCategory' => 'BusinessApplication',
-                'image' => self::ORIGIN.'/images/niva-main-portrait.webp',
+                'image' => [self::ORIGIN.'/images/niva-main-portrait.webp', self::ORIGIN.'/images/niva-at-work.webp', self::ORIGIN.'/images/niva-guidance.webp'],
                 'publisher' => ['@id' => self::ORIGIN.'/#organization'],
                 'sameAs' => ['https://www.instagram.com/ayamilniva'],
             ],
